@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Configuración · INE Veracruz</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script>
+<style>
+:root{--primary:#454248;--primary-dark:#2E2C30;--primary-light:#828A91;--ink:#1C1B1F;--muted:#5F5C63;--line:#E6E1DC;--bg:#F5F3F1;--ok:#16A34A;--warn:#D97706;--danger:#DC2626;--info:#2563EB;--sidebar:260px}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+a{text-decoration:none;color:inherit}button{font:inherit;cursor:pointer}
+.sidebar{position:fixed;inset:0 auto 0 0;width:var(--sidebar);z-index:40;background:radial-gradient(140% 80% at 0% 0%,#5A575E 0%,#2E2C30 50%,#1C1B1F 100%);color:#fff;display:flex;flex-direction:column;padding:22px 16px;transition:transform .3s;overflow-y:auto}
+.sb-brand{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:6px 8px 22px;border-bottom:1px solid rgba(255,255,255,.12)}
+.sb-mark{width:150px;height:94px;flex-shrink:0}.sb-mark img{width:100%;height:100%;object-fit:cover;border-radius:10px}
+.sb-brand strong{display:block;font-size:14px}.sb-brand span{font-size:11.5px;opacity:.7}
+.sb-section{font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;opacity:.5;margin:22px 12px 8px}
+.sb-link{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:10px;font-size:13.5px;font-weight:500;color:rgba(255,255,255,.78);transition:all .2s;margin-bottom:2px}
+.sb-link i{width:18px;text-align:center;font-size:14px}
+.sb-link:hover{background:rgba(255,255,255,.09);color:#fff}
+.sb-link.active{background:rgba(255,255,255,.16);color:#fff;font-weight:600;box-shadow:inset 3px 0 0 #fff}
+.sb-user{margin-top:auto;display:flex;align-items:center;gap:10px;padding:12px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12)}
+.avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#C5A989,#fff);color:var(--primary);display:grid;place-items:center;font-weight:800;font-size:13px;flex-shrink:0}
+.sb-user strong{display:block;font-size:13px}.sb-user span{font-size:11px;opacity:.7}.sb-user a{margin-left:auto;opacity:.7}
+.main{margin-left:var(--sidebar);min-height:100vh}
+.topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:16px;padding:16px 32px;background:rgba(245,243,241,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.menu-btn{display:none;border:1px solid var(--line);background:#fff;width:40px;height:40px;border-radius:10px}
+.crumbs{font-size:12.5px;color:var(--muted)}.crumbs b{color:var(--primary)}
+.page-title h1{font-size:20px;font-weight:800;letter-spacing:-.4px}
+.content{padding:28px 32px 40px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:11px;padding:11px 18px;font-size:13.5px;font-weight:700;transition:all .2s}
+.btn-primary{background:linear-gradient(135deg,var(--primary-light),var(--primary));color:#fff;box-shadow:0 8px 18px -8px rgba(69,66,72,.6)}
+.btn-primary:disabled{opacity:.6;cursor:not-allowed}
+.btn-light{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn-light:hover{border-color:var(--primary);color:var(--primary)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px}
+.tabs button{border:1px solid var(--line);background:#fff;padding:10px 16px;border-radius:11px;font-size:13.5px;font-weight:600;color:var(--muted)}
+.tabs button.on{background:var(--primary);border-color:var(--primary);color:#fff}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
+.panel h3{font-size:16px;font-weight:800;margin-bottom:4px}
+.panel .sub{font-size:12.5px;color:var(--muted);margin-bottom:18px}
+.me{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+.me .big{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#C5A989,#fff);color:var(--primary);display:grid;place-items:center;font-weight:800;font-size:22px;border:1px solid var(--line)}
+.me b{font-size:17px;display:block}.me span{font-size:13px;color:var(--muted)}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.kv div{background:var(--bg);border-radius:12px;padding:12px 14px}
+.kv small{display:block;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.kv b{font-size:13.5px;font-weight:600;word-break:break-word}
+.f{margin-bottom:14px}
+.f label{display:block;font-size:12.5px;font-weight:600;margin-bottom:6px}
+.f label .req{color:var(--danger)}
+.f input,.f select{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;font:inherit;font-size:13.5px;outline:0;background:#fff}
+.f input:focus,.f select:focus{border-color:var(--primary);box-shadow:0 0 0 4px rgba(69,66,72,.08)}
+.f .hint{font-size:11.5px;color:var(--muted);margin-top:5px}
+.pw{position:relative}.pw input{padding-right:42px}
+.pw button{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:none;color:#9A979C;padding:6px}
+.upper{text-transform:uppercase}
+.form-error{display:none;margin-top:6px;margin-bottom:12px;padding:10px 12px;border-radius:10px;background:#FEF2F2;color:var(--danger);font-size:13px}
+.form-error.show{display:block}
+.cat-layout{display:grid;grid-template-columns:230px 1fr;gap:18px;align-items:start}
+.cat-list{background:#fff;border:1px solid var(--line);border-radius:18px;padding:10px}
+.cat-list button{width:100%;display:flex;align-items:center;gap:10px;border:0;background:none;padding:11px 12px;border-radius:10px;font-size:13.5px;font-weight:600;color:var(--muted);text-align:left}
+.cat-list button i{width:18px;text-align:center}
+.cat-list button:hover{background:var(--bg);color:var(--ink)}
+.cat-list button.on{background:#F3EDE6;color:var(--ink)}
+.cat-list .sep{font-size:10.5px;letter-spacing:1px;text-transform:uppercase;color:#9A979C;padding:12px 12px 6px}
+.cat-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.tools{display:flex;gap:10px;margin-bottom:14px}
+.search{flex:1;display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:11px;padding:0 14px}
+.search:focus-within{border-color:var(--primary)}
+.search i{color:#9A979C;font-size:13px}
+.search input{border:0;outline:0;padding:10px 0;width:100%;font:inherit;font-size:13.5px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);font-weight:700;padding:11px 14px;background:var(--bg);white-space:nowrap}
+th:first-child{border-radius:10px 0 0 10px}th:last-child{border-radius:0 10px 10px 0}
+td{padding:12px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+tr:hover td{background:#FAF9F7}
+th.n,td.n{text-align:center}
+.mono{font-family:ui-monospace,Consolas,monospace;font-size:12.5px}
+.uso{display:inline-block;min-width:28px;padding:3px 9px;border-radius:999px;background:var(--bg);font-weight:700;font-size:12px}
+.uso.cero{color:#9A979C}
+.ra{width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:#fff;color:var(--muted);font-size:12.5px}
+.ra:hover{background:var(--ink);color:#fff;border-color:transparent}
+.msg{text-align:center;padding:36px;color:var(--muted);font-size:13px}
+.note{display:flex;gap:10px;padding:12px 14px;border-radius:12px;background:#EEF2FF;border:1px solid #D6DEFF;color:#1E3A8A;font-size:12.5px;line-height:1.55;margin-top:14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips span{font-size:12.5px;font-weight:600;background:var(--bg);border-radius:999px;padding:6px 12px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.stat{background:var(--bg);border-radius:12px;padding:14px}
+.stat b{font-size:22px;font-weight:800;display:block}.stat span{font-size:12px;color:var(--muted)}
+.techs{display:flex;gap:8px;flex-wrap:wrap}
+.techs span{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;border:1px solid var(--line);border-radius:10px;padding:7px 12px}
+.legal{font-size:12.5px;color:var(--muted);line-height:1.65}
+.overlay{position:fixed;inset:0;background:rgba(28,27,31,.45);backdrop-filter:blur(4px);z-index:70;display:none;align-items:center;justify-content:center;padding:20px}
+.overlay.show{display:flex}
+.modal{background:#fff;border-radius:20px;width:100%;max-width:460px;max-height:92vh;overflow:auto}
+.modal-head{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:1px solid var(--line)}
+.modal-head h3{font-size:17px;font-weight:800}
+.close{border:0;background:var(--bg);width:34px;height:34px;border-radius:10px;color:var(--muted)}
+.modal-body{padding:20px 24px 6px}
+.modal-foot{display:flex;justify-content:flex-end;gap:10px;padding:16px 24px;border-top:1px solid var(--line)}
+.toast{position:fixed;bottom:24px;right:24px;z-index:80;display:flex;align-items:center;gap:12px;padding:14px 18px;border-radius:12px;background:var(--ink);color:#fff;font-size:13.5px;transform:translateY(20px);opacity:0;pointer-events:none;transition:all .35s;max-width:420px}
+.toast.show{transform:none;opacity:1}.toast i{color:#4ADE80}.toast.err i{color:#F87171}
+@media (max-width:1100px){.grid2,.cat-layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:900px){.sidebar{transform:translateX(-100%)}.sidebar.open{transform:none}.main{margin-left:0}.menu-btn{display:grid;place-items:center}.content,.topbar{padding-left:18px;padding-right:18px}.kv{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<aside class="sidebar" id="sidebar">
+  <div class="sb-brand">
+    <div class="sb-mark"><img src="img/logo-ine.png" alt="Logo INE"></div>
+    <div><strong>INE Veracruz</strong><span>Inventario Tecnológico</span></div>
+  </div>
+  <div class="sb-section">General</div>
+  <a href="dashboard.html" class="sb-link"><i class="fas fa-grip"></i>Dashboard</a>
+  <a href="inventario.html" class="sb-link"><i class="fas fa-laptop"></i>Inventario</a>
+  <a href="modulos.html" class="sb-link"><i class="fas fa-building"></i>Módulos</a>
+  <a href="responsables.html" class="sb-link"><i class="fas fa-users"></i>Responsables</a>
+  <div class="sb-section">Gestión</div>
+  <a href="resguardos.html" class="sb-link"><i class="fas fa-file-signature"></i>Resguardos</a>
+  <a href="qr.html" class="sb-link"><i class="fas fa-qrcode"></i>Códigos QR</a>
+  <a href="historial.html" class="sb-link"><i class="fas fa-clock-rotate-left"></i>Historial</a>
+  <a href="reportes.html" class="sb-link"><i class="fas fa-chart-pie"></i>Reportes</a>
+  <div class="sb-section">Sistema</div>
+  <a href="usuarios.html" class="sb-link"><i class="fas fa-user-shield"></i>Usuarios y roles</a>
+  <a href="configuracion.html" class="sb-link active"><i class="fas fa-gear"></i>Configuración</a>
+  <div class="sb-user">
+    <div class="avatar">—</div>
+    <div><strong>Cargando…</strong><span>Rol: —</span></div>
+    <a href="#" onclick="cerrarSesion()" title="Cerrar sesión"><i class="fas fa-arrow-right-from-bracket"></i></a>
+  </div>
+</aside>
+
+<div class="main">
+  <header class="topbar">
+    <button class="menu-btn" id="menuBtn"><i class="fas fa-bars"></i></button>
+    <div class="page-title"><div class="crumbs">Sistema / <b>Configuración</b></div><h1>Configuración</h1></div>
+  </header>
+
+  <section class="content">
+    <div class="tabs" id="tabs">
+      <button class="on" data-tab="cuenta"><i class="fas fa-user"></i> Mi cuenta</button>
+      <button data-tab="catalogos" id="tabCat" style="display:none"><i class="fas fa-list"></i> Catálogos</button>
+      <button data-tab="acerca"><i class="fas fa-circle-info"></i> Acerca del sistema</button>
+    </div>
+
+    <!-- ============ MI CUENTA ============ -->
+    <div id="tab-cuenta" class="grid2">
+      <div class="panel">
+        <h3>Mis datos</h3>
+        <p class="sub">Información de tu cuenta en el sistema.</p>
+        <div class="me"><div class="big" id="meIni">—</div><div><b id="meNombre">—</b><span id="meCorreo">—</span></div></div>
+        <div class="kv">
+          <div><small>Rol</small><b id="meRol">—</b></div>
+          <div><small>Estado</small><b style="color:var(--ok)">Activa</b></div>
+          <div><small>Último acceso</small><b id="meAcceso">—</b></div>
+          <div><small>Cuenta creada</small><b id="meAlta">—</b></div>
+        </div>
+        <p class="note"><i class="fas fa-circle-info" style="margin-top:2px"></i><span>Para cambiar tu nombre o tu rol, comunícate con el administrador del sistema.</span></p>
+      </div>
+
+      <div class="panel">
+        <h3>Cambiar contraseña</h3>
+        <p class="sub">Por seguridad, confirma tu contraseña actual.</p>
+        <form id="pwForm" novalidate>
+          <div class="f"><label>Contraseña actual <span class="req">*</span></label><div class="pw"><input type="password" id="pwActual" autocomplete="current-password"><button type="button" data-ver="pwActual"><i class="fas fa-eye"></i></button></div></div>
+          <div class="f"><label>Nueva contraseña <span class="req">*</span></label><div class="pw"><input type="password" id="pwNueva" autocomplete="new-password"><button type="button" data-ver="pwNueva"><i class="fas fa-eye"></i></button></div><p class="hint">Mínimo 8 caracteres, con letras y números.</p></div>
+          <div class="f"><label>Confirmar nueva contraseña <span class="req">*</span></label><div class="pw"><input type="password" id="pwConf" autocomplete="new-password"><button type="button" data-ver="pwConf"><i class="fas fa-eye"></i></button></div></div>
+          <div class="form-error" id="pwError"></div>
+          <button type="submit" class="btn btn-primary" id="btnPw"><i class="fas fa-key"></i>Actualizar contraseña</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ============ CATÁLOGOS ============ -->
+    <div id="tab-catalogos" style="display:none">
+      <div class="cat-layout">
+        <div class="cat-list" id="catList">
+          <div class="sep">Editables</div>
+          <button class="on" data-cat="tipos"><i class="fas fa-layer-group"></i>Tipos de equipo</button>
+          <button data-cat="marcas"><i class="fas fa-tag"></i>Marcas</button>
+          <button data-cat="modelos"><i class="fas fa-cube"></i>Modelos</button>
+          <button data-cat="puestos"><i class="fas fa-id-badge"></i>Puestos</button>
+          <button data-cat="municipios"><i class="fas fa-map-pin"></i>Municipios</button>
+          <div class="sep">Del sistema</div>
+          <button data-cat="fijos"><i class="fas fa-lock"></i>Estados y tipos de módulo</button>
+        </div>
+
+        <div class="panel" id="catPanel">
+          <div class="cat-head">
+            <div><h3 id="catTitulo">—</h3><p class="sub" id="catDesc" style="margin-bottom:0">—</p></div>
+            <button class="btn btn-primary" id="btnNuevo"><i class="fas fa-plus"></i>Agregar</button>
+          </div>
+          <div class="tools"><div class="search"><i class="fas fa-magnifying-glass"></i><input id="catQ" placeholder="Buscar…"></div></div>
+          <div class="table-wrap"><table><thead id="catThead"></thead><tbody id="catTbody"><tr><td class="msg">Cargando…</td></tr></tbody></table></div>
+        </div>
+
+        <div class="panel" id="fijosPanel" style="display:none">
+          <h3>Estados y tipos de módulo</h3>
+          <p class="sub">Forman parte de las reglas del sistema, por eso no se modifican desde aquí.</p>
+          <div class="f"><label>Estados de los activos</label><div class="chips" id="chEstados"></div></div>
+          <div class="f"><label>Tipos de módulo</label><div class="chips" id="chTiposMod"></div></div>
+          <div class="note"><i class="fas fa-circle-info" style="margin-top:2px"></i><span>El sistema usa estos nombres para funciones como <b>Dar de baja</b> y los reportes. Si se requiere un cambio, debe hacerse directamente en la base de datos.</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ ACERCA ============ -->
+    <div id="tab-acerca" style="display:none">
+      <div class="panel" style="margin-bottom:18px">
+        <h3>Sistema de Inventario Tecnológico · Versión 1.0</h3>
+        <p class="sub">Instituto Nacional Electoral · Junta Local Ejecutiva en el Estado de Veracruz</p>
+        <div class="stats">
+          <div class="stat"><b id="stAct">—</b><span>Activos registrados</span></div>
+          <div class="stat"><b id="stMod">—</b><span>Módulos de atención</span></div>
+          <div class="stat"><b id="stResp">—</b><span>Responsables</span></div>
+          <div class="stat"><b id="stRsg">—</b><span>Resguardos vigentes</span></div>
+        </div>
+        <div class="f"><label>Tecnologías</label>
+          <div class="techs">
+            <span><i class="fab fa-html5"></i>HTML, CSS y JavaScript</span>
+            <span><i class="fas fa-database"></i>PostgreSQL · Supabase</span>
+            <span><i class="fab fa-github"></i>GitHub Pages</span>
+            <span><i class="fas fa-chart-simple"></i>Chart.js</span>
+            <span><i class="fas fa-qrcode"></i>QRCode.js</span>
+            <span><i class="fas fa-file-pdf"></i>jsPDF</span>
+          </div>
+        </div>
+        <p class="legal">Desarrollado por Moreno Sánchez Alan Rafael como proyecto de residencia profesional de la carrera de Ingeniería en Sistemas Computacionales del Instituto Tecnológico Superior de Xalapa, 2026.</p>
+      </div>
+      <div class="panel">
+        <h3>Aviso de privacidad simplificado</h3>
+        <p class="legal" style="margin-top:8px">Los datos personales recabados en este sistema (nombre, puesto, correo institucional y número de empleado) se utilizan exclusivamente para el control y resguardo de los bienes informáticos asignados, conforme a la Ley General de Protección de Datos Personales en Posesión de Sujetos Obligados (LGPDPPSO). El titular puede ejercer sus derechos de acceso, rectificación, cancelación y oposición (ARCO) ante la Unidad de Transparencia del Instituto.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ FORMULARIO DE CATÁLOGO ============ -->
+<div class="overlay" id="mCat">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="mCatTitulo">Agregar</h3>
+      <button class="close" type="button" onclick="cerrarCat()"><i class="fas fa-xmark"></i></button>
+    </div>
+    <form id="catForm" novalidate>
+      <div class="modal-body"><div id="catCampos"></div><div class="form-error" id="catError"></div></div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-light" onclick="cerrarCat()">Cancelar</button>
+        <button type="submit" class="btn btn-primary" id="btnCatGuardar"><i class="fas fa-check"></i>Guardar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast"><i class="fas fa-circle-check"></i><span id="toastMsg"></span></div>
+
+<script>
+const $ = s => document.querySelector(s);
+let perfil = null, ref = { marcas: [], tipos: [] }, uso = {}, filas = [], catKey = 'tipos', editId = null;
+const esAdmin = () => perfil && perfil.rol === 'administrador';
+const limpiarTexto = s => s.trim().replace(/\s+/g, ' ');
+const fmtFecha = d => d ? new Date(d).toLocaleString('es-MX', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—';
+const ROL = { administrador: 'Administrador', auditor: 'Auditor', usuario: 'Usuario' };
+
+function toast(msg, err = false) {
+  $('#toastMsg').textContent = msg;
+  $('#toast i').className = err ? 'fas fa-circle-exclamation' : 'fas fa-circle-check';
+  $('#toast').classList.toggle('err', err);
+  $('#toast').classList.add('show');
+  setTimeout(() => $('#toast').classList.remove('show'), 3200);
+}
+
+/* ============ PESTAÑAS ============ */
+function verTab(t) {
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
+  ['cuenta', 'catalogos', 'acerca'].forEach(x => $('#tab-' + x).style.display = x === t ? (x === 'cuenta' ? 'grid' : 'block') : 'none');
+  if (t === 'catalogos') abrirCatalogo(catKey);
+  if (t === 'acerca') cargarAcerca();
+}
+$('#tabs').addEventListener('click', e => { const b = e.target.closest('button[data-tab]'); if (b) verTab(b.dataset.tab); });
+
+/* ============ MI CUENTA ============ */
+async function cargarCuenta() {
+  const { data: { user } } = await db.auth.getUser();
+  const nombre = perfil.nombre || user.email;
+  $('#meIni').textContent = nombre.split(/[\s@.]+/).filter(Boolean).map(x => x[0]).join('').slice(0, 2).toUpperCase();
+  $('#meNombre').textContent = nombre;
+  $('#meCorreo').textContent = user.email;
+  $('#meRol').textContent = ROL[perfil.rol] || perfil.rol || '—';
+  $('#meAcceso').textContent = fmtFecha(user.last_sign_in_at);
+  $('#meAlta').textContent = fmtFecha(user.created_at);
+}
+
+document.querySelectorAll('[data-ver]').forEach(b => b.addEventListener('click', () => {
+  const i = $('#' + b.dataset.ver), ver = i.type === 'password';
+  i.type = ver ? 'text' : 'password';
+  b.innerHTML = ver ? '<i class="fas fa-eye-slash"></i>' : '<i class="fas fa-eye"></i>';
+}));
+
+$('#pwForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const box = $('#pwError'); box.classList.remove('show');
+  const fallo = m => { box.textContent = m; box.classList.add('show'); };
+  const actual = $('#pwActual').value, nueva = $('#pwNueva').value, conf = $('#pwConf').value;
+
+  if (!actual || !nueva || !conf) return fallo('Completa los tres campos.');
+  if (nueva.length < 8 || !/[A-Za-z]/.test(nueva) || !/\d/.test(nueva)) return fallo('La nueva contraseña debe tener al menos 8 caracteres, con letras y números.');
+  if (nueva !== conf) return fallo('La confirmación no coincide con la nueva contraseña.');
+  if (nueva === actual) return fallo('La nueva contraseña debe ser diferente a la actual.');
+
+  const btn = $('#btnPw'); btn.disabled = true;
+  const { error: e1 } = await db.auth.signInWithPassword({ email: perfil.email, password: actual });
+  if (e1) { btn.disabled = false; return fallo('La contraseña actual no es correcta.'); }
+  const { error: e2 } = await db.auth.updateUser({ password: nueva });
+  btn.disabled = false;
+  if (e2) { console.error(e2); return fallo('No se pudo actualizar la contraseña: ' + e2.message); }
+  $('#pwForm').reset();
+  aviso('Contraseña actualizada', 'Tu contraseña se cambió correctamente. Úsala la próxima vez que inicies sesión.');
+});
+
+/* ============ CATÁLOGOS ============ */
+const CATS = {
+  tipos: {
+    titulo: 'Tipos de equipo', desc: 'Clasificación de los equipos del inventario.', tabla: 'tipos_equipo',
+    select: 'id, nombre, prefijo, icono', usoKey: 'tipo_id',
+    cols: [['Tipo', r => `<i class="fas ${esc(r.icono || 'fa-box')}" style="width:22px;color:var(--primary)"></i> ${esc(r.nombre)}`], ['Prefijo', r => `<span class="mono">${esc(r.prefijo)}</span>`]],
+    campos: [
+      { k: 'nombre', l: 'Nombre', req: true, max: 60 },
+      { k: 'prefijo', l: 'Prefijo (2 o 3 letras)', req: true, max: 3, upper: true, ph: 'Ej. IM' },
+      { k: 'icono', l: 'Ícono', max: 40, ph: 'fa-box', hint: 'Nombre de un ícono de Font Awesome, por ejemplo fa-print o fa-camera.' }
+    ]
+  },
+  marcas: {
+    titulo: 'Marcas', desc: 'Fabricantes de los equipos.', tabla: 'marcas', select: 'id, nombre', usoKey: 'marca_id',
+    cols: [['Marca', r => esc(r.nombre)]],
+    campos: [{ k: 'nombre', l: 'Nombre', req: true, max: 60 }]
+  },
+  modelos: {
+    titulo: 'Modelos', desc: 'Modelos autorizados, ligados a su marca y tipo de equipo.', tabla: 'modelos',
+    select: 'id, nombre, marca_id, tipo_id, marcas(nombre), tipos_equipo(nombre)', usoKey: 'modelo_id',
+    cols: [['Modelo', r => esc(r.nombre)], ['Marca', r => esc(r.marcas?.nombre || '—')], ['Tipo de equipo', r => esc(r.tipos_equipo?.nombre || 'Sin tipo')]],
+    campos: [
+      { k: 'marca_id', l: 'Marca', req: true, sel: 'marcas' },
+      { k: 'nombre', l: 'Modelo', req: true, max: 80 },
+      { k: 'tipo_id', l: 'Tipo de equipo', sel: 'tipos', hint: 'Al registrar un activo, el modelo solo aparece para este tipo.' }
+    ]
+  },
+  puestos: {
+    titulo: 'Puestos', desc: 'Puestos del personal responsable.', tabla: 'puestos', select: 'id, nombre', usoKey: 'puesto_id',
+    cols: [['Puesto', r => esc(r.nombre)]],
+    campos: [{ k: 'nombre', l: 'Nombre', req: true, max: 80 }]
+  },
+  municipios: {
+    titulo: 'Municipios', desc: 'Municipios donde se ubican los módulos.', tabla: 'municipios', select: 'id, nombre', usoKey: 'municipio_id',
+    cols: [['Municipio', r => esc(r.nombre)]],
+    campos: [{ k: 'nombre', l: 'Nombre', req: true, max: 80 }]
+  }
+};
+
+const contar = (rows, k) => rows.reduce((o, r) => { if (r[k] != null) o[r[k]] = (o[r[k]] || 0) + 1; return o; }, {});
+
+async function cargarReferencias() {
+  const [mk, te, inv, rp, md] = await Promise.all([
+    db.from('marcas').select('id, nombre').order('nombre'),
+    db.from('tipos_equipo').select('id, nombre').order('nombre'),
+    db.from('v_inventario').select('tipo_id, marca_id, modelo_id'),
+    db.from('responsables').select('puesto_id'),
+    db.from('modulos').select('municipio_id')
+  ]);
+  const err = mk.error || te.error || inv.error || rp.error || md.error;
+  if (err) throw err;
+  ref = { marcas: mk.data, tipos: te.data };
+  uso = {
+    tipo_id: contar(inv.data, 'tipo_id'), marca_id: contar(inv.data, 'marca_id'), modelo_id: contar(inv.data, 'modelo_id'),
+    puesto_id: contar(rp.data, 'puesto_id'), municipio_id: contar(md.data, 'municipio_id')
+  };
+}
+
+async function abrirCatalogo(key) {
+  catKey = key;
+  document.querySelectorAll('#catList button').forEach(b => b.classList.toggle('on', b.dataset.cat === key));
+  const fijos = key === 'fijos';
+  $('#catPanel').style.display = fijos ? 'none' : 'block';
+  $('#fijosPanel').style.display = fijos ? 'block' : 'none';
+  if (fijos) return cargarFijos();
+
+  const c = CATS[key];
+  $('#catTitulo').textContent = c.titulo;
+  $('#catDesc').textContent = c.desc;
+  $('#catQ').value = '';
+  $('#catThead').innerHTML = '<tr>' + c.cols.map(x => `<th>${x[0]}</th>`).join('') + '<th class="n">En uso</th><th></th></tr>';
+  $('#catTbody').innerHTML = `<tr><td colspan="${c.cols.length + 2}" class="msg"><i class="fas fa-spinner fa-spin"></i> Cargando…</td></tr>`;
+  try {
+    await cargarReferencias();
+    const { data, error } = await db.from(c.tabla).select(c.select).order('nombre');
+    if (error) throw error;
+    filas = data;
+    renderCatalogo();
+  } catch (err) {
+    console.error(err);
+    $('#catTbody').innerHTML = `<tr><td colspan="${c.cols.length + 2}" class="msg" style="color:var(--danger)">No se pudo cargar: ${esc(err.message)}</td></tr>`;
+  }
+}
+
+function renderCatalogo() {
+  const c = CATS[catKey], q = $('#catQ').value.toLowerCase();
+  const rows = filas.filter(r => !q || JSON.stringify(r).toLowerCase().includes(q));
+  const span = c.cols.length + 2;
+  if (!filas.length) { $('#catTbody').innerHTML = `<tr><td colspan="${span}" class="msg">Aún no hay registros. Usa <b>Agregar</b>.</td></tr>`; return; }
+  if (!rows.length) { $('#catTbody').innerHTML = `<tr><td colspan="${span}" class="msg">No hay coincidencias.</td></tr>`; return; }
+  $('#catTbody').innerHTML = rows.map(r => {
+    const n = (uso[c.usoKey] || {})[r.id] || 0;
+    return `<tr>${c.cols.map(x => `<td>${x[1](r)}</td>`).join('')}
+      <td class="n"><span class="uso ${n ? '' : 'cero'}">${n}</span></td>
+      <td><button class="ra" title="Editar" onclick="abrirFormCat(${r.id})"><i class="fas fa-pen"></i></button></td></tr>`;
+  }).join('');
+}
+
+async function cargarFijos() {
+  const [es, tm] = await Promise.all([
+    db.from('estados_activo').select('nombre').order('id'),
+    db.from('tipos_modulo').select('clave, nombre').order('id')
+  ]);
+  $('#chEstados').innerHTML = (es.data || []).map(x => `<span>${esc(x.nombre)}</span>`).join('');
+  $('#chTiposMod').innerHTML = (tm.data || []).map(x => `<span>${esc(x.nombre)} (${esc(x.clave)})</span>`).join('');
+}
+
+$('#catList').addEventListener('click', e => { const b = e.target.closest('button[data-cat]'); if (b) abrirCatalogo(b.dataset.cat); });
+$('#catQ').addEventListener('input', renderCatalogo);
+
+/* ---- Formulario de catálogo ---- */
+function abrirFormCat(id = null) {
+  const c = CATS[catKey];
+  editId = id;
+  const r = id ? filas.find(x => x.id === id) : {};
+  $('#mCatTitulo').textContent = (id ? 'Editar ' : 'Agregar a ') + c.titulo.toLowerCase();
+  $('#catError').classList.remove('show');
+  $('#catCampos').innerHTML = c.campos.map(f => {
+    const req = f.req ? ' <span class="req">*</span>' : '';
+    const hint = f.hint ? `<p class="hint">${f.hint}</p>` : '';
+    if (f.sel) {
+      const lista = ref[f.sel];
+      const vacio = f.req ? 'Selecciona…' : 'Sin especificar';
+      return `<div class="f"><label>${f.l}${req}</label><select id="c_${f.k}"><option value="">${vacio}</option>` +
+        lista.map(o => `<option value="${o.id}">${esc(o.nombre)}</option>`).join('') + `</select>${hint}</div>`;
+    }
+    return `<div class="f"><label>${f.l}${req}</label><input id="c_${f.k}" maxlength="${f.max || 80}" placeholder="${f.ph || ''}" class="${f.upper ? 'upper' : ''}">${hint}</div>`;
+  }).join('');
+  c.campos.forEach(f => { $('#c_' + f.k).value = r[f.k] ?? ''; });
+  $('#mCat').classList.add('show');
+  setTimeout(() => $('#catCampos input, #catCampos select').focus(), 100);
+}
+function cerrarCat() { $('#mCat').classList.remove('show'); }
+
+$('#btnNuevo').addEventListener('click', () => abrirFormCat());
+$('#mCat').addEventListener('click', e => { if (e.target.id === 'mCat') cerrarCat(); });
+
+$('#catForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const c = CATS[catKey];
+  const box = $('#catError'); box.classList.remove('show');
+  const fallo = m => { box.textContent = m; box.classList.add('show'); };
+
+  const datos = {};
+  for (const f of c.campos) {
+    let v = $('#c_' + f.k).value;
+    if (f.sel) v = v ? +v : null;
+    else { v = limpiarTexto(v); if (f.upper) v = v.toUpperCase(); if (!v) v = null; }
+    if (f.req && !v) return fallo(`Completa el campo "${f.l}".`);
+    datos[f.k] = v;
+  }
+  if (catKey === 'tipos') {
+    if (!/^[A-Z]{2,3}$/.test(datos.prefijo)) return fallo('El prefijo debe tener 2 o 3 letras (ej. IM).');
+    if (datos.icono && !/^fa-[a-z0-9-]+$/.test(datos.icono)) return fallo('El ícono debe empezar con "fa-" (ej. fa-print).');
+    if (!datos.icono) datos.icono = 'fa-box';
+  }
+
+  // Duplicados (ignora mayúsculas, acentos y espacios)
+  const dup = filas.find(r => r.id !== editId && mismoNombre(r.nombre, datos.nombre) && (catKey !== 'modelos' || r.marca_id === datos.marca_id));
+  if (dup) return aviso('Este registro ya existe', `Ya hay un registro llamado "${dup.nombre}"${catKey === 'modelos' ? ' para esta marca' : ''} en ${c.titulo.toLowerCase()}.`);
+
+  const btn = $('#btnCatGuardar'); btn.disabled = true;
+  const res = editId
+    ? await db.from(c.tabla).update(datos).eq('id', editId)
+    : await db.from(c.tabla).insert(datos);
+  btn.disabled = false;
+
+  if (res.error) {
+    console.error(res.error);
+    if (res.error.code === '23505') return aviso('Este registro ya existe', 'Ya hay un registro con ese nombre.');
+    if (res.error.code === '42501') return fallo('No tienes permiso para modificar este catálogo.');
+    if (res.error.code === '23514') return fallo(res.error.message);
+    return fallo('No se pudo guardar: ' + res.error.message);
+  }
+  const fue = editId ? 'actualizado' : 'agregado';
+  cerrarCat();
+  await abrirCatalogo(catKey);
+  toast(`Registro ${fue} correctamente`);
+});
+
+/* ============ ACERCA ============ */
+async function cargarAcerca() {
+  const cuenta = (t, f) => { let q = db.from(t).select('id', { count: 'exact', head: true }); return f ? f(q) : q; };
+  const [a, m, r, g] = await Promise.all([
+    cuenta('activos'), cuenta('modulos'),
+    cuenta('responsables', q => q.eq('activo', true)),
+    cuenta('resguardos', q => q.eq('estado', 'Firmado'))
+  ]);
+  $('#stAct').textContent = a.count ?? '—';
+  $('#stMod').textContent = m.count ?? '—';
+  $('#stResp').textContent = r.count ?? '—';
+  $('#stRsg').textContent = g.count ?? '—';
+}
+
+/* ============ INICIO ============ */
+$('#menuBtn').addEventListener('click', () => $('#sidebar').classList.toggle('open'));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrarCat(); });
+
+(async function init() {
+  perfil = await iniciarPagina();
+  if (!perfil) return;
+  if (esAdmin()) $('#tabCat').style.display = '';
+  await cargarCuenta();
+})();
+</script>
+</body>
+</html>

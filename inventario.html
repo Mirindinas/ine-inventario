@@ -16,7 +16,7 @@ body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);c
 a{text-decoration:none;color:inherit}button{font:inherit;cursor:pointer}
 
 /* Sidebar */
-.sidebar{position:fixed;inset:0 auto 0 0;width:var(--sidebar);z-index:40;background:radial-gradient(140% 80% at 0% 0%,#5A575E 0%,#2E2C30 50%,#1C1B1F 100%);color:#fff;display:flex;flex-direction:column;padding:22px 16px;transition:transform .3s}
+.sidebar{position:fixed;inset:0 auto 0 0;width:var(--sidebar);z-index:40;background:radial-gradient(140% 80% at 0% 0%,#5A575E 0%,#2E2C30 50%,#1C1B1F 100%);color:#fff;display:flex;flex-direction:column;padding:22px 16px;transition:transform .3s;overflow-y:auto}
 .sb-brand{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:6px 8px 22px;border-bottom:1px solid rgba(255,255,255,.12)}
 .sb-mark{width:150px;height:94px;flex-shrink:0}
 .sb-mark img{width:100%;height:100%;object-fit:cover;border-radius:10px}
@@ -33,7 +33,7 @@ a{text-decoration:none;color:inherit}button{font:inherit;cursor:pointer}
 
 /* Main */
 .main{margin-left:var(--sidebar);min-height:100vh}
-.topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:16px;padding:16px 32px;background:rgba(247,245,250,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:16px;padding:16px 32px;background:rgba(245,243,241,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .menu-btn{display:none;border:1px solid var(--line);background:#fff;width:40px;height:40px;border-radius:10px}
 .crumbs{font-size:12.5px;color:var(--muted)}.crumbs b{color:var(--primary)}
 .page-title h1{font-size:20px;font-weight:800;letter-spacing:-.4px}
@@ -58,7 +58,7 @@ a{text-decoration:none;color:inherit}button{font:inherit;cursor:pointer}
 
 /* Filtros y tabla */
 .panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px}
-.filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:10px;margin-bottom:16px}
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr auto;gap:10px;margin-bottom:16px}
 .search{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:11px;padding:0 14px}
 .search:focus-within{border-color:var(--primary)}
 .search i{color:#9A979C;font-size:13px}
@@ -74,8 +74,9 @@ th{text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.6px
 th:first-child{border-radius:10px 0 0 10px}th:last-child{border-radius:0 10px 10px 0;cursor:default}
 th i{margin-left:5px;opacity:.4}th.sorted i{opacity:1;color:var(--primary)}
 td{padding:13px 14px;border-bottom:1px solid var(--line);vertical-align:middle;white-space:nowrap}
+td small{display:block;color:var(--muted);font-size:12px}
 tbody tr{cursor:pointer;transition:background .15s}
-tbody tr:hover td{background:#FCFBFD}
+tbody tr:hover td{background:#FAF9F7}
 .asset{display:flex;align-items:center;gap:12px}
 .asset-ico{width:36px;height:36px;border-radius:10px;background:var(--bg);display:grid;place-items:center;color:var(--primary)}
 .asset strong{display:block;font-size:13.5px}.asset small{color:var(--muted);font-size:12px}
@@ -95,7 +96,7 @@ tbody tr:hover td{background:#FCFBFD}
 .pages button:disabled{opacity:.4;cursor:not-allowed}
 
 /* Panel de detalle */
-.drawer-bg{position:fixed;inset:0;background:rgba(20,17,26,.4);backdrop-filter:blur(3px);z-index:60;opacity:0;pointer-events:none;transition:opacity .25s}
+.drawer-bg{position:fixed;inset:0;background:rgba(28,27,31,.4);backdrop-filter:blur(3px);z-index:60;opacity:0;pointer-events:none;transition:opacity .25s}
 .drawer-bg.show{opacity:1;pointer-events:auto}
 .drawer{position:fixed;top:0;right:0;height:100vh;height:100dvh;width:460px;max-width:100%;background:#fff;z-index:61;transform:translateX(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
 .drawer.show{transform:none}
@@ -123,13 +124,15 @@ tbody tr:hover td{background:#FCFBFD}
 .d-foot .btn{flex:1;justify-content:center}
 
 /* Formulario */
-.overlay{position:fixed;inset:0;background:rgba(20,17,26,.45);backdrop-filter:blur(4px);z-index:70;display:none;align-items:center;justify-content:center;padding:20px}
+.overlay{position:fixed;inset:0;background:rgba(28,27,31,.45);backdrop-filter:blur(4px);z-index:70;display:none;align-items:center;justify-content:center;padding:20px}
 .overlay.show{display:flex}
-.modal{background:#fff;border-radius:20px;width:100%;max-width:600px;max-height:92vh;overflow:auto;animation:pop .3s cubic-bezier(.2,.8,.2,1)}
+.modal{background:#fff;border-radius:20px;width:100%;max-width:620px;max-height:92vh;overflow:auto;animation:pop .3s cubic-bezier(.2,.8,.2,1)}
 @keyframes pop{from{transform:translateY(16px);opacity:0}}
 .modal-head{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:1px solid var(--line)}
 .modal-head h3{font-size:17px;font-weight:800}
 .modal-body{padding:20px 24px}
+.folio-box{display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:12px;padding:10px 14px;margin-bottom:16px;font-size:12.5px;color:var(--muted)}
+.folio-box b{font-family:ui-monospace,Consolas,monospace;font-size:14px;color:var(--ink)}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .form-grid .full{grid-column:1/-1}
 .f label{display:block;font-size:12.5px;font-weight:600;margin-bottom:6px}
@@ -138,6 +141,9 @@ tbody tr:hover td{background:#FCFBFD}
 .f select:disabled{background:var(--bg);color:#9A979C}
 .f textarea{resize:vertical;min-height:70px}
 .f input:focus,.f select:focus,.f textarea:focus{border-color:var(--primary);box-shadow:0 0 0 4px rgba(69,66,72,.08)}
+.f .hint{font-size:11.5px;color:var(--muted);margin-top:5px}
+.upper{text-transform:uppercase;font-family:ui-monospace,Consolas,monospace!important;letter-spacing:.5px}
+.upper::placeholder{text-transform:none;font-family:'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:0}
 .with-add{display:flex;gap:6px}
 .with-add select{flex:1;min-width:0}
 .mini-btn{flex-shrink:0;width:42px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--primary);font-size:13px}
@@ -155,7 +161,7 @@ tbody tr:hover td{background:#FCFBFD}
 .toast{position:fixed;bottom:24px;right:24px;z-index:80;display:flex;align-items:center;gap:12px;padding:14px 18px;border-radius:12px;background:var(--ink);color:#fff;font-size:13.5px;box-shadow:0 12px 30px rgba(0,0,0,.2);transform:translateY(20px);opacity:0;pointer-events:none;transition:all .35s;max-width:420px}
 .toast.show{transform:none;opacity:1}.toast i{color:#4ADE80}.toast.err i{color:#F87171}
 
-@media (max-width:1200px){.filters{grid-template-columns:1fr 1fr}.summary{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:1200px){.filters{grid-template-columns:1fr 1fr 1fr}.summary{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:900px){.sidebar{transform:translateX(-100%)}.sidebar.open{transform:none}.main{margin-left:0}.menu-btn{display:grid;place-items:center}.content,.topbar{padding-left:18px;padding-right:18px}.top-actions .btn span{display:none}}
 @media (max-width:560px){.filters,.summary,.form-grid{grid-template-columns:1fr}}
 </style>
@@ -176,8 +182,10 @@ tbody tr:hover td{background:#FCFBFD}
   <a href="resguardos.html" class="sb-link"><i class="fas fa-file-signature"></i>Resguardos</a>
   <a href="qr.html" class="sb-link"><i class="fas fa-qrcode"></i>Códigos QR</a>
   <a href="historial.html" class="sb-link"><i class="fas fa-clock-rotate-left"></i>Historial</a>
-  <a href="reportes.html" class="sb-link"><i class="fas fa-chart-pie"></i>Reportes</a>  <div class="sb-section">Sistema</div>
-  <a href="usuarios.html" class="sb-link"><i class="fas fa-user-shield"></i>Usuarios y roles</a>  <a href="#" class="sb-link" onclick="alert('Configuración en desarrollo.');return false;"><i class="fas fa-gear"></i>Configuración<span class="count">Pronto</span></a>
+  <a href="reportes.html" class="sb-link"><i class="fas fa-chart-pie"></i>Reportes</a>
+  <div class="sb-section">Sistema</div>
+  <a href="usuarios.html" class="sb-link"><i class="fas fa-user-shield"></i>Usuarios y roles</a>
+    <a href="configuracion.html" class="sb-link"><i class="fas fa-gear"></i>Configuración</a>
   <div class="sb-user">
     <div class="avatar">—</div>
     <div><strong>Cargando…</strong><span>Rol: —</span></div>
@@ -208,8 +216,9 @@ tbody tr:hover td{background:#FCFBFD}
 
     <div class="panel">
       <div class="filters">
-        <div class="search"><i class="fas fa-magnifying-glass"></i><input id="q" placeholder="Buscar por folio, serie, marca o responsable…"></div>
+        <div class="search"><i class="fas fa-magnifying-glass"></i><input id="q" placeholder="Buscar por folio SIGA, serie, marca o responsable…"></div>
         <select class="select" id="fTipo"><option value="">Tipo de equipo</option></select>
+        <select class="select" id="fDist"><option value="">Distrito</option></select>
         <select class="select" id="fMod"><option value="">Módulo</option></select>
         <select class="select" id="fRes"><option value="">Resguardo</option><option>Con resguardo</option><option>Sin resguardo</option></select>
         <button class="btn btn-light" id="btnClear" title="Limpiar filtros"><i class="fas fa-rotate-left"></i></button>
@@ -219,7 +228,7 @@ tbody tr:hover td{background:#FCFBFD}
       <div class="table-wrap">
         <table>
           <thead><tr>
-            <th data-k="folio">Folio <i class="fas fa-sort"></i></th>
+            <th data-k="folio">Folio SIGA <i class="fas fa-sort"></i></th>
             <th data-k="tipo">Activo <i class="fas fa-sort"></i></th>
             <th data-k="serie">No. de serie <i class="fas fa-sort"></i></th>
             <th data-k="modulo">Módulo <i class="fas fa-sort"></i></th>
@@ -277,9 +286,10 @@ tbody tr:hover td{background:#FCFBFD}
     </div>
     <form id="addForm" novalidate>
       <div class="modal-body">
+        <div class="folio-box"><i class="fas fa-hashtag"></i><span id="folioInfo">El <b>folio SIGA</b> de 10 dígitos se genera automáticamente al guardar.</span></div>
         <div class="form-grid">
           <div class="f"><label>Tipo de equipo <span class="req">*</span></label><select id="aTipo"></select></div>
-          <div class="f"><label>Número de serie <span class="req">*</span></label><input id="aSerie" placeholder="Ej. 5CD1234XYZ"></div>
+          <div class="f"><label>Número de serie <span class="req">*</span></label><input id="aSerie" class="upper" placeholder="Ej. U64180D9N492091" maxlength="25" autocomplete="off"><p class="hint">Solo letras y números, de 6 a 25 caracteres.</p></div>
 
           <div class="f">
             <label>Marca</label>
@@ -307,7 +317,7 @@ tbody tr:hover td{background:#FCFBFD}
             </div>
           </div>
 
-          <div class="f"><label>Módulo <span class="req">*</span></label><select id="aModulo"></select></div>
+          <div class="f full"><label>Módulo <span class="req">*</span></label><select id="aModulo"></select></div>
           <div class="f"><label>Responsable</label><select id="aResp"></select></div>
           <div class="f"><label>Estado <span class="req">*</span></label><select id="aEstado"></select></div>
           <div class="f"><label>Fecha de alta</label><input type="date" id="aFecha"></div>
@@ -333,6 +343,7 @@ const fmt = d => d ? d.toLocaleDateString('es-MX', { day: '2-digit', month: 'sho
 const hoy = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); };
 const limpiarTexto = s => s.trim().replace(/\s+/g, ' ');
 const porNombre = (a, b) => a.nombre.localeCompare(b.nombre, 'es');
+const SERIE_OK = /^[A-Z0-9]{6,25}$/;
 
 function toast(msg, esError = false) {
   $('#toastMsg').textContent = msg;
@@ -350,6 +361,10 @@ function mensajeError(e) {
     if (texto.includes('marcas_')) return 'Esa marca ya existe.';
     return 'Registro duplicado: ' + (e.details || e.message);
   }
+  if (e.code === '23514') {
+    if (texto.includes('num_serie')) return 'El número de serie solo puede tener letras y números (6 a 25 caracteres).';
+    return e.message;
+  }
   if (e.code === '42501') return 'Sin permiso para guardar en la base de datos: ' + e.message;
   if (e.code === '23502') return 'Falta un dato obligatorio: ' + e.message;
   if (e.code === '23503') return 'Uno de los datos seleccionados ya no existe en el catálogo. Recarga la página.';
@@ -360,7 +375,7 @@ function mensajeError(e) {
 let perfil = null, activos = [];
 let cat = { tipos: [], modulos: [], resps: [], marcas: [], modelos: [], estados: [] };
 let actual = null, editId = null;
-let state = { q: '', tipo: '', mod: '', res: '', est: '', sort: 'folio', dir: -1, page: 1, per: 15 };
+let state = { q: '', tipo: '', dist: '', mod: '', res: '', est: '', sort: 'folio', dir: -1, page: 1, per: 15 };
 const puedeEditar = () => perfil && perfil.rol !== 'auditor';
 const idEstado = nombre => (cat.estados.find(e => e.nombre === nombre) || {}).id;
 
@@ -369,6 +384,7 @@ function mapear(r) {
     dbId: r.id, folio: r.folio, tipo: r.tipo, icono: r.icono || 'fa-box',
     marca: r.marca || '', modelo: r.modelo || '', serie: r.num_serie,
     modulo: r.modulo || 'Sin módulo', resp: r.responsable || 'Sin responsable',
+    distrito: r.distrito ? String(r.distrito) : '', tipoModulo: r.tipo_modulo || '', config: r.configuracion || '',
     resguardo: r.con_resguardo ? 'Con resguardo' : 'Sin resguardo',
     estado: r.estado, alta: r.fecha_alta ? new Date(r.fecha_alta + 'T00:00:00') : null
   };
@@ -378,29 +394,56 @@ function mapear(r) {
 async function cargarCatalogos() {
   const [t, m, r, mk, mo, es] = await Promise.all([
     db.from('tipos_equipo').select('id, nombre').order('nombre'),
-    db.from('modulos').select('id, nombre').order('nombre'),
+    db.from('modulos').select('id, clave, nombre, distrito_id').order('clave'),
     db.from('responsables').select('id, nombre').eq('activo', true).order('nombre'),
     db.from('marcas').select('id, nombre').order('nombre'),
-    db.from('modelos').select('id, nombre, marca_id').order('nombre'),
+    db.from('modelos').select('id, nombre, marca_id, tipo_id').order('nombre'),
     db.from('estados_activo').select('id, nombre').order('id')
   ]);
   const err = t.error || m.error || r.error || mk.error || mo.error || es.error;
   if (err) throw err;
   cat = { tipos: t.data, modulos: m.data, resps: r.data, marcas: mk.data, modelos: mo.data, estados: es.data };
 
+  const distritos = [...new Set(cat.modulos.map(x => x.distrito_id).filter(Boolean))].sort((a, b) => a - b);
   $('#fTipo').innerHTML = '<option value="">Tipo de equipo</option>' + cat.tipos.map(x => `<option>${esc(x.nombre)}</option>`).join('');
-  $('#fMod').innerHTML  = '<option value="">Módulo</option>' + cat.modulos.map(x => `<option>${esc(x.nombre)}</option>`).join('');
+  $('#fDist').innerHTML = '<option value="">Distrito</option>' + distritos.map(d => `<option value="${d}">Distrito ${d}</option>`).join('');
+  llenarFiltroModulos();
   $('#aTipo').innerHTML   = '<option value="">Selecciona…</option>' + cat.tipos.map(x => `<option value="${x.id}">${esc(x.nombre)}</option>`).join('');
-  $('#aModulo').innerHTML = '<option value="">Selecciona…</option>' + cat.modulos.map(x => `<option value="${x.id}">${esc(x.nombre)}</option>`).join('');
+  $('#aModulo').innerHTML = '<option value="">Selecciona…</option>' + distritos.map(d =>
+    `<optgroup label="Distrito ${d}">` +
+    cat.modulos.filter(x => x.distrito_id === d).map(x => `<option value="${x.id}">${esc(x.nombre)}</option>`).join('') +
+    '</optgroup>').join('');
   $('#aResp').innerHTML   = '<option value="">Sin asignar</option>' + cat.resps.map(x => `<option value="${x.id}">${esc(x.nombre)}</option>`).join('');
   $('#aEstado').innerHTML = cat.estados.map(x => `<option value="${x.id}">${esc(x.nombre)}</option>`).join('');
   llenarMarcas('');
   llenarModelos('');
 }
 
+// El filtro de módulo muestra solo los del distrito elegido
+function llenarFiltroModulos() {
+  const lista = cat.modulos.filter(x => !state.dist || String(x.distrito_id) === state.dist);
+  $('#fMod').innerHTML = '<option value="">Módulo</option>' + lista.map(x => `<option>${esc(x.nombre)}</option>`).join('');
+  if (state.mod && lista.some(x => x.nombre === state.mod)) $('#fMod').value = state.mod;
+  else state.mod = '';
+}
+
+/* Marcas y modelos dependen del tipo de equipo elegido */
+const tipoElegido = () => +$('#aTipo').value || 0;
+
 function llenarMarcas(seleccion) {
+  const t = tipoElegido();
+  let lista = cat.marcas;
+  if (t) {
+    const ids = new Set(cat.modelos.filter(m => m.tipo_id === t).map(m => m.marca_id));
+    const delTipo = cat.marcas.filter(m => ids.has(m.id));
+    if (delTipo.length) lista = delTipo;                 // si el tipo no tiene modelos cargados, muestra todas
+  }
+  if (seleccion && !lista.some(m => m.id === +seleccion)) {
+    const extra = cat.marcas.find(m => m.id === +seleccion);
+    if (extra) lista = [...lista, extra].sort(porNombre);
+  }
   $('#aMarca').innerHTML = '<option value="">Sin especificar</option>' +
-    cat.marcas.map(x => `<option value="${x.id}">${esc(x.nombre)}</option>`).join('');
+    lista.map(x => `<option value="${x.id}">${esc(x.nombre)}</option>`).join('');
   $('#aMarca').value = seleccion ?? '';
 }
 
@@ -414,8 +457,9 @@ function llenarModelos(marcaId, seleccion) {
     cerrarInline('newModeloBox');
     return;
   }
-  const lista = cat.modelos.filter(x => x.marca_id === +marcaId);
-  sel.innerHTML = '<option value="">' + (lista.length ? 'Selecciona…' : 'Sin modelos: agrega uno con +') + '</option>' +
+  const t = tipoElegido();
+  const lista = cat.modelos.filter(x => x.marca_id === +marcaId && (!t || !x.tipo_id || x.tipo_id === t));
+  sel.innerHTML = '<option value="">' + (lista.length ? 'Selecciona…' : 'Sin modelos para este tipo: agrega uno con +') + '</option>' +
     lista.map(x => `<option value="${x.id}">${esc(x.nombre)}</option>`).join('');
   sel.value = seleccion ?? '';
 }
@@ -438,6 +482,7 @@ function filtrados() {
   const q = state.q.toLowerCase();
   return activos.filter(a =>
     (!state.tipo || a.tipo === state.tipo) &&
+    (!state.dist || a.distrito === state.dist) &&
     (!state.mod  || a.modulo === state.mod) &&
     (!state.res  || a.resguardo === state.res) &&
     (!state.est  || a.estado === state.est) &&
@@ -453,10 +498,10 @@ function render() {
 
   $('#tbody').innerHTML = slice.map(a => `
     <tr data-id="${a.dbId}">
-      <td class="mono">${esc(a.folio)}</td>
+      <td class="mono"><b>${esc(a.folio)}</b></td>
       <td><div class="asset"><div class="asset-ico"><i class="fas ${esc(a.icono)}"></i></div><div><strong>${esc(a.tipo)}</strong><small>${esc(a.marca)} ${esc(a.modelo)}</small></div></div></td>
       <td class="mono">${esc(a.serie)}</td>
-      <td>${esc(a.modulo)}</td>
+      <td>${esc(a.modulo)}<small>${a.distrito ? 'Distrito ' + esc(a.distrito) + ' · ' + esc(a.tipoModulo) : ''}</small></td>
       <td>${esc(a.resp)}</td>
       <td><span class="res ${a.resguardo === 'Con resguardo' ? 'si' : 'no'}"><i class="fas ${a.resguardo === 'Con resguardo' ? 'fa-circle-check' : 'fa-circle-exclamation'}"></i> ${a.resguardo === 'Con resguardo' ? 'Firmado' : 'Pendiente'}</span></td>
       <td><span class="pill ${pill(a.estado)}">${esc(a.estado)}</span></td>
@@ -490,14 +535,15 @@ function render() {
   $('#sbCount').textContent = activos.length;
   document.querySelectorAll('.sum').forEach(s => s.classList.toggle('on', s.dataset.st === state.est));
 
-  const chips = [['tipo', state.tipo], ['mod', state.mod], ['res', state.res], ['est', state.est]].filter(c => c[1]);
-  $('#chips').innerHTML = chips.map(([k, v]) => `<span class="chip">${esc(v)}<button data-k="${k}"><i class="fas fa-xmark"></i></button></span>`).join('');
+  const chips = [['tipo', state.tipo], ['dist', state.dist], ['mod', state.mod], ['res', state.res], ['est', state.est]].filter(c => c[1]);
+  $('#chips').innerHTML = chips.map(([k, v]) => `<span class="chip">${k === 'dist' ? 'Distrito ' + esc(v) : esc(v)}<button data-k="${k}"><i class="fas fa-xmark"></i></button></span>`).join('');
   document.querySelectorAll('th[data-k]').forEach(th => th.classList.toggle('sorted', th.dataset.k === state.sort));
 }
 
 /* ============ EVENTOS DE TABLA ============ */
 $('#q').addEventListener('input', e => { state.q = e.target.value; state.page = 1; render(); });
 $('#fTipo').addEventListener('change', e => { state.tipo = e.target.value; state.page = 1; render(); });
+$('#fDist').addEventListener('change', e => { state.dist = e.target.value; state.page = 1; llenarFiltroModulos(); render(); });
 $('#fMod').addEventListener('change', e => { state.mod = e.target.value; state.page = 1; render(); });
 $('#fRes').addEventListener('change', e => { state.res = e.target.value; state.page = 1; render(); });
 $('#perPage').addEventListener('change', e => { state.per = +e.target.value; state.page = 1; render(); });
@@ -509,13 +555,15 @@ document.querySelectorAll('th[data-k]').forEach(th => th.addEventListener('click
 $('#chips').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   const k = b.dataset.k; state[k] = '';
-  const sel = { tipo: '#fTipo', mod: '#fMod', res: '#fRes' }[k];
+  const sel = { tipo: '#fTipo', dist: '#fDist', mod: '#fMod', res: '#fRes' }[k];
   if (sel) $(sel).value = '';
+  if (k === 'dist') llenarFiltroModulos();
   render();
 });
 $('#btnClear').addEventListener('click', () => {
-  Object.assign(state, { q: '', tipo: '', mod: '', res: '', est: '', page: 1 });
-  ['#q', '#fTipo', '#fMod', '#fRes'].forEach(s => $(s).value = '');
+  Object.assign(state, { q: '', tipo: '', dist: '', mod: '', res: '', est: '', page: 1 });
+  ['#q', '#fTipo', '#fDist', '#fRes'].forEach(s => $(s).value = '');
+  llenarFiltroModulos();
   render();
 });
 $('#tbody').addEventListener('click', e => { const tr = e.target.closest('tr[data-id]'); if (tr) openDetail(+tr.dataset.id); });
@@ -525,8 +573,8 @@ $('#menuBtn').addEventListener('click', () => $('#sidebar').classList.toggle('op
 $('#btnExport').addEventListener('click', () => {
   const lista = filtrados();
   if (!lista.length) return toast('No hay activos para exportar', true);
-  const filas = [['Folio', 'Tipo', 'Marca', 'Modelo', 'Serie', 'Módulo', 'Responsable', 'Resguardo', 'Estado', 'Fecha de alta']]
-    .concat(lista.map(a => [a.folio, a.tipo, a.marca, a.modelo, a.serie, a.modulo, a.resp, a.resguardo, a.estado, fmt(a.alta)]));
+  const filas = [['Folio SIGA', 'Tipo', 'Marca', 'Modelo', 'Número de serie', 'Distrito', 'Módulo', 'Tipo de módulo', 'Responsable', 'Resguardo', 'Estado', 'Fecha de alta']]
+    .concat(lista.map(a => [a.folio, a.tipo, a.marca, a.modelo, a.serie, a.distrito, a.modulo, a.tipoModulo, a.resp, a.resguardo, a.estado, fmt(a.alta)]));
   const csv = '\uFEFF' + filas.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
   const link = document.createElement('a');
   link.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
@@ -543,13 +591,16 @@ function openDetail(dbId) {
   $('#dTitle').textContent = `${a.tipo} · ${a.folio}`;
   $('#dSub').innerHTML = `${esc(a.marca)} ${esc(a.modelo)} <span class="pill ${pill(a.estado)}" style="padding:2px 8px;margin-left:6px">${esc(a.estado)}</span>`;
   $('#tab-info').innerHTML = `<div class="kv">
+    <div><small>Folio SIGA</small><b class="mono">${esc(a.folio)}</b></div>
     <div><small>No. de serie</small><b class="mono">${esc(a.serie)}</b></div>
-    <div><small>Fecha de alta</small><b>${fmt(a.alta)}</b></div>
     <div><small>Marca</small><b>${esc(a.marca) || '—'}</b></div>
     <div><small>Modelo</small><b>${esc(a.modelo) || '—'}</b></div>
     <div class="full"><small>Módulo asignado</small><b>${esc(a.modulo)}</b></div>
+    <div><small>Distrito</small><b>${a.distrito ? 'Distrito ' + esc(a.distrito) : '—'}</b></div>
+    <div><small>Tipo / configuración</small><b>${esc(a.tipoModulo || '—')}${a.config ? ' · ' + esc(a.config) : ''}</b></div>
     <div class="full"><small>Responsable</small><b>${esc(a.resp)}</b></div>
-    <div class="full"><small>Resguardo</small><b style="color:${a.resguardo === 'Con resguardo' ? 'var(--ok)' : 'var(--danger)'}">${a.resguardo === 'Con resguardo' ? 'Firmado' : 'Pendiente de firma'}</b></div>
+    <div><small>Fecha de alta</small><b>${fmt(a.alta)}</b></div>
+    <div><small>Resguardo</small><b style="color:${a.resguardo === 'Con resguardo' ? 'var(--ok)' : 'var(--danger)'}">${a.resguardo === 'Con resguardo' ? 'Firmado' : 'Pendiente de firma'}</b></div>
   </div>`;
   $('#dQR').innerHTML = '';
   try {
@@ -559,7 +610,7 @@ function openDetail(dbId) {
     console.error('QR:', e);
     $('#dQR').textContent = 'No se pudo generar el código QR';
   }
-  $('#dQRtxt').textContent = a.folio;
+  $('#dQRtxt').textContent = 'Folio SIGA ' + a.folio;
   $('#dEdit').style.display = puedeEditar() ? '' : 'none';
   $('#dBaja').style.display = puedeEditar() && a.estado !== 'Baja' ? '' : 'none';
   switchTab('info');
@@ -599,6 +650,24 @@ $('#addMarcaBtn').addEventListener('click', () => abrirInline('newMarcaBox', 'ne
 $('#addModeloBtn').addEventListener('click', () => abrirInline('newModeloBox', 'newModelo'));
 $('#aMarca').addEventListener('change', e => { cerrarInline('newModeloBox'); llenarModelos(e.target.value); });
 
+// Al cambiar el tipo de equipo se recalculan las marcas y modelos disponibles
+$('#aTipo').addEventListener('change', () => {
+  const marcaActual = $('#aMarca').value, modeloActual = $('#aModelo').value;
+  llenarMarcas(marcaActual);
+  const t = tipoElegido();
+  const sigueValida = cat.modelos.some(m => m.marca_id === +marcaActual && (!t || !m.tipo_id || m.tipo_id === t));
+  if (!sigueValida) llenarMarcas('');
+  llenarModelos($('#aMarca').value, sigueValida ? modeloActual : '');
+  if ($('#aModelo').value !== modeloActual) $('#aModelo').value = '';
+});
+
+// Número de serie: mayúsculas, sin espacios ni guiones
+$('#aSerie').addEventListener('input', e => {
+  const pos = e.target.selectionStart;
+  const limpio = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (limpio !== e.target.value) { e.target.value = limpio; e.target.setSelectionRange(pos, pos); }
+});
+
 // Enter dentro de las cajitas guarda la marca/modelo en lugar de enviar el formulario
 $('#newMarca').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); guardarMarca(); } });
 $('#newModelo').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); guardarModelo(); } });
@@ -609,17 +678,17 @@ async function guardarMarca() {
   const nombre = limpiarTexto($('#newMarca').value);
   if (!nombre) return $('#newMarca').focus();
 
-  const existe = cat.marcas.find(x => x.nombre.toLowerCase() === nombre.toLowerCase());
+  const existe = cat.marcas.find(x => mismoNombre(x.nombre, nombre));
   if (existe) {
     llenarMarcas(existe.id); llenarModelos(existe.id);
     cerrarInline('newMarcaBox');
-    return toast(`La marca ${existe.nombre} ya existía y quedó seleccionada`);
+    return aviso('Esta marca ya existe', `Ya hay una marca registrada como "${existe.nombre}". Se seleccionó la existente para evitar duplicados.`);
   }
 
   $('#saveMarca').disabled = true;
   const { data, error } = await db.from('marcas').insert({ nombre }).select('id, nombre').single();
   $('#saveMarca').disabled = false;
-  if (error) { console.error(error); return toast(mensajeError(error), true); }
+  if (error) { console.error(error); return error.code === '23505' ? aviso('Ya existe', mensajeError(error)) : toast(mensajeError(error), true); }
 
   cat.marcas.push(data); cat.marcas.sort(porNombre);
   llenarMarcas(data.id); llenarModelos(data.id);
@@ -633,18 +702,22 @@ async function guardarModelo() {
   if (!marca_id) return toast('Primero elige la marca', true);
   const nombre = limpiarTexto($('#newModelo').value);
   if (!nombre) return $('#newModelo').focus();
+  const tipo_id = tipoElegido() || null;
 
-  const existe = cat.modelos.find(x => x.marca_id === marca_id && x.nombre.toLowerCase() === nombre.toLowerCase());
+  const existe = cat.modelos.find(x => x.marca_id === marca_id && mismoNombre(x.nombre, nombre));
   if (existe) {
+    if (existe.tipo_id && tipo_id && existe.tipo_id !== tipo_id) {
+      return aviso('Este modelo ya existe', `El modelo "${existe.nombre}" ya está registrado para otro tipo de equipo.`);
+    }
     llenarModelos(marca_id, existe.id);
     cerrarInline('newModeloBox');
-    return toast(`El modelo ${existe.nombre} ya existía y quedó seleccionado`);
+    return aviso('Este modelo ya existe', `Ya hay un modelo registrado como "${existe.nombre}" para esta marca. Se seleccionó el existente.`);
   }
 
   $('#saveModelo').disabled = true;
-  const { data, error } = await db.from('modelos').insert({ marca_id, nombre }).select('id, nombre, marca_id').single();
+  const { data, error } = await db.from('modelos').insert({ marca_id, nombre, tipo_id }).select('id, nombre, marca_id, tipo_id').single();
   $('#saveModelo').disabled = false;
-  if (error) { console.error(error); return toast(mensajeError(error), true); }
+  if (error) { console.error(error); return error.code === '23505' ? aviso('Ya existe', mensajeError(error)) : toast(mensajeError(error), true); }
 
   cat.modelos.push(data); cat.modelos.sort(porNombre);
   llenarModelos(marca_id, data.id);
@@ -663,6 +736,7 @@ function prepararFormulario() {
 function abrirRegistro() {
   editId = null;
   $('#mTitle').textContent = 'Registrar activo';
+  document.querySelector('.folio-box').style.display = 'none';
   $('#addForm').reset();
   prepararFormulario();
   llenarMarcas('');
@@ -679,7 +753,9 @@ async function abrirEdicion() {
   if (error) { console.error(error); return toast('No se pudo cargar el activo', true); }
   editId = data.id;
   const marcaId = data.modelos ? data.modelos.marca_id : '';
-  $('#mTitle').textContent = 'Editar activo ' + data.folio;
+  $('#mTitle').textContent = 'Editar activo';
+  $('#folioInfo').innerHTML = `Folio SIGA: <b>${esc(data.folio)}</b> (no se modifica)`;
+  document.querySelector('.folio-box').style.display = '';
   prepararFormulario();
   $('#aTipo').value   = data.tipo_id ?? '';
   $('#aSerie').value  = data.num_serie ?? '';
@@ -709,12 +785,15 @@ $('#addForm').addEventListener('submit', async e => {
   const tipo_id = $('#aTipo').value;
   const modulo_id = $('#aModulo').value;
   const estado_id = $('#aEstado').value;
-  const num_serie = $('#aSerie').value.trim().toUpperCase();
+  const num_serie = $('#aSerie').value.toUpperCase().replace(/[^A-Z0-9]/g, '');
   const marca_id = $('#aMarca').value;
   const modelo_id = $('#aModelo').value;
 
   if (!tipo_id || !modulo_id || !num_serie || !estado_id) {
     return fallo('Completa los campos obligatorios: tipo de equipo, número de serie, módulo y estado.');
+  }
+  if (!SERIE_OK.test(num_serie)) {
+    return fallo('El número de serie debe tener solo letras y números, de 6 a 25 caracteres (ej. U64180D9N492091).');
   }
   if (marca_id && !modelo_id) {
     return fallo('Elegiste una marca: selecciona también el modelo (o agrégalo con el botón +).');
@@ -751,7 +830,7 @@ $('#addForm').addEventListener('submit', async e => {
   cerrarRegistro();
   editId = null;
   await cargarDatos();
-  toast(esEdicion ? `Activo ${res.data.folio} actualizado` : `Activo ${res.data.folio} registrado correctamente`);
+  toast(esEdicion ? `Activo ${res.data.folio} actualizado` : `Activo registrado con folio SIGA ${res.data.folio}`);
 });
 
 /* ============ DAR DE BAJA ============ */
@@ -782,7 +861,7 @@ $('#dBaja').addEventListener('click', async () => {
 
   // Filtrar por módulo (desde la página de Módulos)
   const mod = params.get('modulo');
-  if (mod) { state.mod = mod; $('#fMod').value = mod; render(); }
+  if (mod) { state.mod = mod; llenarFiltroModulos(); $('#fMod').value = mod; render(); }
 
   // Abrir la ficha de un activo (al escanear su código QR)
   const folio = params.get('folio');

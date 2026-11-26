@@ -126,7 +126,7 @@ td small{color:var(--muted);font-size:12px}
   <a href="qr.html" class="sb-link"><i class="fas fa-qrcode"></i>Códigos QR</a>
   <a href="historial.html" class="sb-link"><i class="fas fa-clock-rotate-left"></i>Historial</a>
   <a href="reportes.html" class="sb-link"><i class="fas fa-chart-pie"></i>Reportes</a>  <div class="sb-section">Sistema</div>
-  <a href="usuarios.html" class="sb-link"><i class="fas fa-user-shield"></i>Usuarios y roles</a>  <a href="#" class="sb-link" onclick="alert('Configuración en desarrollo.');return false;"><i class="fas fa-gear"></i>Configuración<span class="count">Pronto</span></a>
+  <a href="usuarios.html" class="sb-link"><i class="fas fa-user-shield"></i>Usuarios y roles</a>    <a href="configuracion.html" class="sb-link"><i class="fas fa-gear"></i>Configuración</a>
   <div class="sb-user">
     <div class="avatar">—</div>
     <div><strong>Cargando…</strong><span>Rol: —</span></div>
@@ -486,7 +486,7 @@ async function pdf(id) {
     });
     y += 14 + rows.length * 8;
   };
-  box('DATOS DEL BIEN', [['Folio de inventario', a.folio], ['Tipo de equipo', a.tipos_equipo?.nombre], ['Marca / modelo', marcaModelo(a)], ['Número de serie', a.num_serie], ['Módulo asignado', a.modulos?.nombre]]);
+  box('DATOS DEL BIEN', [['Folio SIGA', a.folio], ['Tipo de equipo', a.tipos_equipo?.nombre], ['Marca / modelo', marcaModelo(a)], ['Número de serie', a.num_serie], ['Módulo asignado', a.modulos?.nombre]]);
   box('DATOS DEL RESPONSABLE', [['Nombre', p.nombre], ['Puesto', p.puestos?.nombre], ['Correo institucional', p.correo], ['No. de empleado', p.num_empleado]]);
 
   doc.setFont('helvetica', 'normal'); doc.setFontSize(9.5); doc.setTextColor(28, 27, 31);

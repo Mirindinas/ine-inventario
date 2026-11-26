@@ -98,7 +98,7 @@ tr.total td{font-weight:800;background:#FCFBFD;border-top:2px solid var(--line)}
   <a href="historial.html" class="sb-link"><i class="fas fa-clock-rotate-left"></i>Historial</a>
   <a href="reportes.html" class="sb-link active"><i class="fas fa-chart-pie"></i>Reportes</a>
   <div class="sb-section">Sistema</div>
-  <a href="usuarios.html" class="sb-link"><i class="fas fa-user-shield"></i>Usuarios y roles</a>  <a href="#" class="sb-link" onclick="alert('Configuración en desarrollo.');return false;"><i class="fas fa-gear"></i>Configuración<span class="count">Pronto</span></a>
+  <a href="usuarios.html" class="sb-link"><i class="fas fa-user-shield"></i>Usuarios y roles</a>    <a href="configuracion.html" class="sb-link"><i class="fas fa-gear"></i>Configuración</a>
   <div class="sb-user">
     <div class="avatar">—</div>
     <div><strong>Cargando…</strong><span>Rol: —</span></div>
@@ -133,7 +133,8 @@ tr.total td{font-weight:800;background:#FCFBFD;border-top:2px solid var(--line)}
     </div>
 
     <div class="tabs" id="tabs">
-      <button class="on" data-rep="modulo"><i class="fas fa-building"></i> Por módulo</button>
+      <button class="on" data-rep="distrito"><i class="fas fa-map-location-dot"></i> Por distrito</button>
+      <button data-rep="modulo"><i class="fas fa-building"></i> Por módulo</button>
       <button data-rep="tipo"><i class="fas fa-layer-group"></i> Por tipo</button>
       <button data-rep="sinres"><i class="fas fa-file-circle-exclamation"></i> Sin resguardo</button>
       <button data-rep="resp"><i class="fas fa-user"></i> Por responsable</button>
@@ -144,6 +145,7 @@ tr.total td{font-weight:800;background:#FCFBFD;border-top:2px solid var(--line)}
       <div class="rep-head">
         <div><h2 id="rTitulo">—</h2><p id="rDesc">—</p></div>
         <div class="filters">
+          <select class="select" id="fDist"><option value="">Todos los distritos</option></select>
           <select class="select" id="fMod"><option value="">Todos los módulos</option></select>
           <select class="select" id="fTipo"><option value="">Todos los tipos</option></select>
         </div>
@@ -166,10 +168,10 @@ const fmt = d => d ? d.toLocaleDateString('es-MX', { day: '2-digit', month: 'sho
 const fechaHoy = () => new Date().toLocaleDateString('es-MX', { day: '2-digit', month: 'long', year: 'numeric' });
 const marcaModelo = a => [a.marca, a.modelo].filter(Boolean).join(' ') || '—';
 const cuenta = (lista, f) => lista.filter(f).length;
-const porTexto = (x, y) => String(x).localeCompare(String(y), 'es');
+const porTexto = (x, y) => String(x).localeCompare(String(y), 'es', { numeric: true });
 
 let activos = [];
-let state = { rep: 'modulo', mod: '', tipo: '' };
+let state = { rep: 'distrito', dist: '', mod: '', tipo: '' };
 let ultimo = null;   // último reporte mostrado (para exportar)
 
 function toast(msg, err = false) {
@@ -188,13 +190,25 @@ function agrupar(lista, clave) {
 
 /* ============ DEFINICIÓN DE REPORTES ============ */
 const REPORTES = {
+  distrito: {
+    titulo: 'Equipos por distrito electoral',
+    desc: 'Cantidad de equipos en cada distrito, con los módulos que tienen equipo asignado, por estado y resguardo.',
+    cols: ['Distrito', 'Municipio cabecera', 'Módulos con equipo', 'Total', 'Operativos', 'Mantenimiento', 'Baja', 'Sin resguardo'],
+    num: [2, 3, 4, 5, 6, 7], total: true,
+    filas: l => agrupar(l, a => a.distrito || 'Sin distrito').map(([k, g]) => [
+      k === 'Sin distrito' ? k : 'Distrito ' + k, g[0].municipio,
+      new Set(g.map(a => a.modulo)).size, g.length,
+      cuenta(g, a => a.estado === 'Operativo'), cuenta(g, a => a.estado === 'Mantenimiento'), cuenta(g, a => a.estado === 'Baja'),
+      cuenta(g, a => !a.conRes && a.estado !== 'Baja')
+    ])
+  },
   modulo: {
     titulo: 'Equipos por módulo',
-    desc: 'Cantidad de equipos de cada módulo de atención ciudadana, por estado y situación de resguardo.',
-    cols: ['Módulo', 'Municipio', 'Total', 'Operativos', 'Mantenimiento', 'Baja', 'Con resguardo', 'Sin resguardo'],
-    num: [2, 3, 4, 5, 6, 7], total: true,
+    desc: 'Cantidad de equipos de cada módulo de atención ciudadana, con su distrito, tipo y configuración.',
+    cols: ['Módulo', 'Distrito', 'Tipo', 'Config.', 'Total', 'Operativos', 'Mantenimiento', 'Baja', 'Con resguardo', 'Sin resguardo'],
+    num: [4, 5, 6, 7, 8, 9], total: true,
     filas: l => agrupar(l, a => a.modulo).map(([k, g]) => [
-      k, g[0].municipio, g.length,
+      k, g[0].distrito || '—', g[0].tipoModulo || '—', g[0].config || '—', g.length,
       cuenta(g, a => a.estado === 'Operativo'), cuenta(g, a => a.estado === 'Mantenimiento'), cuenta(g, a => a.estado === 'Baja'),
       cuenta(g, a => a.conRes), cuenta(g, a => !a.conRes && a.estado !== 'Baja')
     ])
@@ -213,16 +227,16 @@ const REPORTES = {
   sinres: {
     titulo: 'Equipos sin resguardo firmado',
     desc: 'Equipos en uso (no dados de baja) que aún no cuentan con un resguardo vigente.',
-    cols: ['Folio', 'Tipo', 'Marca y modelo', 'No. de serie', 'Módulo', 'Responsable'],
+    cols: ['Folio SIGA', 'Tipo', 'Marca y modelo', 'No. de serie', 'Distrito', 'Módulo', 'Responsable'],
     mono: [0, 3],
     filas: l => l.filter(a => !a.conRes && a.estado !== 'Baja')
       .sort((x, y) => porTexto(x.folio, y.folio))
-      .map(a => [a.folio, a.tipo, marcaModelo(a), a.serie, a.modulo, a.resp])
+      .map(a => [a.folio, a.tipo, marcaModelo(a), a.serie, a.distrito || '—', a.modulo, a.resp])
   },
   resp: {
     titulo: 'Equipos por responsable',
     desc: 'Equipos en uso asignados a cada responsable y estado de su resguardo.',
-    cols: ['Responsable', 'Folio', 'Tipo', 'Marca y modelo', 'No. de serie', 'Módulo', 'Resguardo'],
+    cols: ['Responsable', 'Folio SIGA', 'Tipo', 'Marca y modelo', 'No. de serie', 'Módulo', 'Resguardo'],
     mono: [1, 4],
     filas: l => l.filter(a => a.estado !== 'Baja')
       .sort((x, y) => porTexto(x.resp, y.resp) || porTexto(x.folio, y.folio))
@@ -231,7 +245,7 @@ const REPORTES = {
   estado: {
     titulo: 'Equipos en mantenimiento o baja',
     desc: 'Equipos que no están operativos, para seguimiento de reparaciones y bajas.',
-    cols: ['Folio', 'Tipo', 'Marca y modelo', 'No. de serie', 'Módulo', 'Estado', 'Fecha de alta'],
+    cols: ['Folio SIGA', 'Tipo', 'Marca y modelo', 'No. de serie', 'Módulo', 'Estado', 'Fecha de alta'],
     mono: [0, 3],
     filas: l => l.filter(a => a.estado !== 'Operativo')
       .sort((x, y) => porTexto(x.estado, y.estado) || porTexto(x.folio, y.folio))
@@ -246,11 +260,13 @@ async function cargar() {
     activos = filas.map(r => ({
       folio: r.folio, tipo: r.tipo, marca: r.marca || '', modelo: r.modelo || '', serie: r.num_serie,
       modulo: r.modulo || 'Sin módulo', municipio: r.municipio || '—', resp: r.responsable || 'Sin responsable',
+      distrito: r.distrito ? String(r.distrito) : '', tipoModulo: r.tipo_modulo || '', config: r.configuracion || '',
       estado: r.estado, conRes: !!r.con_resguardo, alta: r.fecha_alta ? new Date(r.fecha_alta + 'T00:00:00') : null
     }));
-    const unicos = k => [...new Set(activos.map(a => a[k]))].sort(porTexto);
-    $('#fMod').innerHTML = '<option value="">Todos los módulos</option>' + unicos('modulo').map(x => `<option>${esc(x)}</option>`).join('');
+    const unicos = k => [...new Set(activos.map(a => a[k]).filter(Boolean))].sort(porTexto);
+    $('#fDist').innerHTML = '<option value="">Todos los distritos</option>' + unicos('distrito').map(d => `<option value="${d}">Distrito ${d}</option>`).join('');
     $('#fTipo').innerHTML = '<option value="">Todos los tipos</option>' + unicos('tipo').map(x => `<option>${esc(x)}</option>`).join('');
+    llenarModulos();
     render();
   } catch (err) {
     console.error(err);
@@ -258,10 +274,20 @@ async function cargar() {
   }
 }
 
+// El filtro de módulo muestra solo los del distrito elegido
+function llenarModulos() {
+  const mods = [...new Set(activos.filter(a => !state.dist || a.distrito === state.dist).map(a => a.modulo))].sort(porTexto);
+  $('#fMod').innerHTML = '<option value="">Todos los módulos</option>' + mods.map(x => `<option>${esc(x)}</option>`).join('');
+  if (mods.includes(state.mod)) $('#fMod').value = state.mod; else state.mod = '';
+}
+
 /* ============ RENDER ============ */
 function render() {
   const r = REPORTES[state.rep];
-  const lista = activos.filter(a => (!state.mod || a.modulo === state.mod) && (!state.tipo || a.tipo === state.tipo));
+  const lista = activos.filter(a =>
+    (!state.dist || a.distrito === state.dist) &&
+    (!state.mod || a.modulo === state.mod) &&
+    (!state.tipo || a.tipo === state.tipo));
   const filas = r.filas(lista);
   const num = r.num || [], mono = r.mono || [];
 
@@ -282,8 +308,8 @@ function render() {
   // Encabezados
   $('#rTitulo').textContent = r.titulo;
   $('#rDesc').textContent = r.desc;
-  const filtros = [state.mod && 'Módulo: ' + state.mod, state.tipo && 'Tipo: ' + state.tipo].filter(Boolean).join(' · ');
-  $('#pInfo').textContent = `${r.titulo} · ${filtros || 'Todos los módulos y tipos'} · Generado el ${fechaHoy()}`;
+  const filtros = [state.dist && 'Distrito ' + state.dist, state.mod && 'Módulo: ' + state.mod, state.tipo && 'Tipo: ' + state.tipo].filter(Boolean).join(' · ');
+  $('#pInfo').textContent = `${r.titulo} · ${filtros || 'Todos los distritos, módulos y tipos'} · Generado el ${fechaHoy()}`;
   document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.rep === state.rep));
 
   // Tabla
@@ -315,6 +341,7 @@ $('#btnPrint').addEventListener('click', () => window.print());
 
 /* ============ EVENTOS ============ */
 $('#tabs').addEventListener('click', e => { const b = e.target.closest('button[data-rep]'); if (b) { state.rep = b.dataset.rep; render(); } });
+$('#fDist').addEventListener('change', e => { state.dist = e.target.value; llenarModulos(); render(); });
 $('#fMod').addEventListener('change', e => { state.mod = e.target.value; render(); });
 $('#fTipo').addEventListener('change', e => { state.tipo = e.target.value; render(); });
 $('#menuBtn').addEventListener('click', () => $('#sidebar').classList.toggle('open'));

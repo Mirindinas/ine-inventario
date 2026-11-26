@@ -13,7 +13,7 @@
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink)}
 a{text-decoration:none;color:inherit}button{font:inherit;cursor:pointer}
-.sidebar{position:fixed;inset:0 auto 0 0;width:var(--sidebar);z-index:40;background:radial-gradient(140% 80% at 0% 0%,#5A575E 0%,#2E2C30 50%,#1C1B1F 100%);color:#fff;display:flex;flex-direction:column;padding:22px 16px;transition:transform .3s}
+.sidebar{position:fixed;inset:0 auto 0 0;width:var(--sidebar);z-index:40;background:radial-gradient(140% 80% at 0% 0%,#5A575E 0%,#2E2C30 50%,#1C1B1F 100%);color:#fff;display:flex;flex-direction:column;padding:22px 16px;transition:transform .3s;overflow-y:auto}
 .sb-brand{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:6px 8px 22px;border-bottom:1px solid rgba(255,255,255,.12)}
 .sb-mark{width:150px;height:94px;flex-shrink:0}.sb-mark img{width:100%;height:100%;object-fit:cover;border-radius:10px}
 .sb-brand strong{display:block;font-size:14px}.sb-brand span{font-size:11.5px;opacity:.7}
@@ -27,7 +27,7 @@ a{text-decoration:none;color:inherit}button{font:inherit;cursor:pointer}
 .avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#C5A989,#fff);color:var(--primary);display:grid;place-items:center;font-weight:800;font-size:13px;flex-shrink:0}
 .sb-user strong{display:block;font-size:13px}.sb-user span{font-size:11px;opacity:.7}.sb-user a{margin-left:auto;opacity:.7}
 .main{margin-left:var(--sidebar);min-height:100vh}
-.topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:16px;padding:16px 32px;background:rgba(247,245,250,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:16px;padding:16px 32px;background:rgba(245,243,241,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .menu-btn{display:none;border:1px solid var(--line);background:#fff;width:40px;height:40px;border-radius:10px}
 .crumbs{font-size:12.5px;color:var(--muted)}.crumbs b{color:var(--primary)}
 .page-title h1{font-size:20px;font-weight:800;letter-spacing:-.4px}
@@ -43,6 +43,9 @@ a{text-decoration:none;color:inherit}button{font:inherit;cursor:pointer}
 .sum i{width:40px;height:40px;border-radius:11px;display:grid;place-items:center}
 .sum b{font-size:20px;font-weight:800;display:block}.sum span{font-size:12px;color:var(--muted)}
 .c1{background:#F3EDE6;color:var(--primary)}.c2{background:#EEF2FF;color:var(--info)}.c3{background:#ECFDF3;color:var(--ok)}.c4{background:#FFF7ED;color:var(--warn)}
+.tipos{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tipos span{font-size:12px;font-weight:600;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:var(--muted)}
+.tipos b{color:var(--ink)}
 .panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px}
 .tools{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap}
 .search{flex:1;min-width:220px;display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:11px;padding:0 14px}
@@ -54,17 +57,21 @@ a{text-decoration:none;color:inherit}button{font:inherit;cursor:pointer}
 table{width:100%;border-collapse:collapse;font-size:13.5px}
 th{text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);font-weight:700;padding:12px 14px;background:var(--bg);white-space:nowrap}
 th:first-child{border-radius:10px 0 0 10px}th:last-child{border-radius:0 10px 10px 0}
+th.n,td.n{text-align:center}
 td{padding:13px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
-tr:hover td{background:#FCFBFD}
-td small{display:block;color:var(--muted);font-size:12px;white-space:normal;max-width:320px}
+tr:hover td{background:#FAF9F7}
+td small{display:block;color:var(--muted);font-size:12px;white-space:normal;max-width:300px}
 .mono{font-family:ui-monospace,Consolas,monospace;font-size:12.5px;color:#454248}
 .num{font-weight:700}
+.dist{display:inline-grid;place-items:center;min-width:30px;height:26px;padding:0 8px;border-radius:8px;background:var(--bg);font-weight:700;font-size:12.5px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;font-size:12px;font-weight:600}
+.t-F{background:#F3EDE6;color:#7A5F40}.t-FA{background:#EEF2FF;color:var(--info)}.t-SF{background:#FFF7ED;color:var(--warn)}.t-M{background:#ECFDF3;color:var(--ok)}.t-x{background:#F1F0F4;color:var(--muted)}
 .ra{width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:#fff;color:var(--muted);font-size:12.5px;margin-left:4px}
 .ra:hover{background:var(--ink);color:#fff;border-color:transparent}
 .msg{text-align:center;padding:40px;color:var(--muted);font-size:13px}
-.overlay{position:fixed;inset:0;background:rgba(20,17,26,.45);backdrop-filter:blur(4px);z-index:70;display:none;align-items:center;justify-content:center;padding:20px}
+.overlay{position:fixed;inset:0;background:rgba(28,27,31,.45);backdrop-filter:blur(4px);z-index:70;display:none;align-items:center;justify-content:center;padding:20px}
 .overlay.show{display:flex}
-.modal{background:#fff;border-radius:20px;width:100%;max-width:540px;max-height:92vh;overflow:auto}
+.modal{background:#fff;border-radius:20px;width:100%;max-width:580px;max-height:92vh;overflow:auto}
 .modal-head{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:1px solid var(--line)}
 .modal-head h3{font-size:17px;font-weight:800}
 .close{border:0;background:var(--bg);width:34px;height:34px;border-radius:10px;color:var(--muted)}
@@ -75,6 +82,7 @@ td small{display:block;color:var(--muted);font-size:12px;white-space:normal;max-
 .f label .req{color:var(--danger)}
 .f input,.f select{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;font:inherit;font-size:13.5px;outline:0;background:#fff}
 .f input:focus,.f select:focus{border-color:var(--primary);box-shadow:0 0 0 4px rgba(69,66,72,.08)}
+.f .hint{font-size:11.5px;color:var(--muted);margin-top:5px}
 .with-add{display:flex;gap:6px}
 .with-add select{flex:1;min-width:0}
 .mini-btn{flex-shrink:0;width:42px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--primary);font-size:13px}
@@ -109,8 +117,10 @@ td small{display:block;color:var(--muted);font-size:12px;white-space:normal;max-
   <a href="resguardos.html" class="sb-link"><i class="fas fa-file-signature"></i>Resguardos</a>
   <a href="qr.html" class="sb-link"><i class="fas fa-qrcode"></i>Códigos QR</a>
   <a href="historial.html" class="sb-link"><i class="fas fa-clock-rotate-left"></i>Historial</a>
-  <a href="reportes.html" class="sb-link"><i class="fas fa-chart-pie"></i>Reportes</a>  <div class="sb-section">Sistema</div>
-  <a href="usuarios.html" class="sb-link"><i class="fas fa-user-shield"></i>Usuarios y roles</a>  <a href="#" class="sb-link" onclick="alert('Configuración en desarrollo.');return false;"><i class="fas fa-gear"></i>Configuración<span class="count">Pronto</span></a>
+  <a href="reportes.html" class="sb-link"><i class="fas fa-chart-pie"></i>Reportes</a>
+  <div class="sb-section">Sistema</div>
+  <a href="usuarios.html" class="sb-link"><i class="fas fa-user-shield"></i>Usuarios y roles</a>
+    <a href="configuracion.html" class="sb-link"><i class="fas fa-gear"></i>Configuración</a>
   <div class="sb-user">
     <div class="avatar">—</div>
     <div><strong>Cargando…</strong><span>Rol: —</span></div>
@@ -128,20 +138,24 @@ td small{display:block;color:var(--muted);font-size:12px;white-space:normal;max-
   <section class="content">
     <div class="summary">
       <div class="sum"><i class="fas fa-building c1"></i><div><b id="sMod">0</b><span>Módulos registrados</span></div></div>
-      <div class="sum"><i class="fas fa-map-location-dot c4"></i><div><b id="sMun">0</b><span>Municipios con módulo</span></div></div>
-      <div class="sum"><i class="fas fa-boxes-stacked c2"></i><div><b id="sAct">0</b><span>Activos en uso asignados</span></div></div>
-      <div class="sum"><i class="fas fa-users c3"></i><div><b id="sRes">0</b><span>Responsables activos</span></div></div>
+      <div class="sum"><i class="fas fa-map-location-dot c4"></i><div><b id="sDist">0</b><span>Distritos electorales</span></div></div>
+      <div class="sum"><i class="fas fa-desktop c2"></i><div><b id="sEst">0</b><span>Estaciones adicionales</span></div></div>
+      <div class="sum"><i class="fas fa-boxes-stacked c3"></i><div><b id="sAct">0</b><span>Activos en uso asignados</span></div></div>
     </div>
+
+    <div class="tipos" id="tiposResumen"></div>
 
     <div class="panel">
       <div class="tools">
-        <div class="search"><i class="fas fa-magnifying-glass"></i><input id="q" placeholder="Buscar por clave, nombre, municipio o dirección…"></div>
+        <div class="search"><i class="fas fa-magnifying-glass"></i><input id="q" placeholder="Buscar por clave, municipio o dirección…"></div>
+        <select class="select" id="fDist"><option value="">Todos los distritos</option></select>
+        <select class="select" id="fTipo"><option value="">Todos los tipos</option></select>
         <select class="select" id="fMun"><option value="">Todos los municipios</option></select>
       </div>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Clave</th><th>Módulo</th><th>Municipio</th><th>Activos</th><th>Responsables</th><th></th></tr></thead>
-          <tbody id="tbody"><tr><td colspan="6" class="msg"><i class="fas fa-spinner fa-spin"></i> Cargando…</td></tr></tbody>
+          <thead><tr><th>Clave</th><th class="n">Distrito</th><th>Municipio</th><th>Tipo</th><th>Configuración</th><th class="n">Activos</th><th class="n">Responsables</th><th></th></tr></thead>
+          <tbody id="tbody"><tr><td colspan="8" class="msg"><i class="fas fa-spinner fa-spin"></i> Cargando…</td></tr></tbody>
         </table>
       </div>
     </div>
@@ -157,9 +171,12 @@ td small{display:block;color:var(--muted);font-size:12px;white-space:normal;max-
     <form id="form" novalidate>
       <div class="modal-body">
         <div class="form-grid">
-          <div class="f"><label>Clave <span class="req">*</span></label><input id="mClave" placeholder="Ej. 300151"></div>
+          <div class="f"><label>Clave del módulo <span class="req">*</span></label><input id="mClave" placeholder="Ej. 300151" maxlength="6" inputmode="numeric"></div>
+          <div class="f"><label>Distrito <span class="req">*</span></label><select id="mDist"></select></div>
+          <div class="f"><label>Tipo de módulo <span class="req">*</span></label><select id="mTipo"></select></div>
+          <div class="f"><label>Configuración <span class="req">*</span></label><input id="mConf" placeholder="B, B+1, B+2…" maxlength="5"><p class="hint">B = básica; B+2 = básica más 2 estaciones adicionales.</p></div>
 
-          <div class="f">
+          <div class="f full">
             <label>Municipio <span class="req">*</span></label>
             <div class="with-add">
               <select id="mMun"></select>
@@ -172,7 +189,7 @@ td small{display:block;color:var(--muted);font-size:12px;white-space:normal;max-
             </div>
           </div>
 
-          <div class="f full"><label>Nombre del módulo <span class="req">*</span></label><input id="mNombre" placeholder="Ej. MAC Xalapa Centro"></div>
+          <div class="f full"><label>Nombre del módulo</label><input id="mNombre" placeholder="Si lo dejas vacío: MAC + clave + municipio"></div>
           <div class="f full"><label>Dirección</label><input id="mDir" placeholder="Calle, número, colonia"></div>
         </div>
         <div class="form-error" id="fError"></div>
@@ -189,7 +206,7 @@ td small{display:block;color:var(--muted);font-size:12px;white-space:normal;max-
 
 <script>
 const $ = s => document.querySelector(s);
-let perfil = null, lista = [], municipios = [], editId = null;
+let perfil = null, lista = [], municipios = [], distritos = [], tiposMod = [], editId = null;
 const esAdmin = () => perfil && perfil.rol === 'administrador';
 const limpiarTexto = s => s.trim().replace(/\s+/g, ' ');
 
@@ -203,45 +220,62 @@ function toast(msg, err = false) {
 
 /* ============ CARGA ============ */
 async function cargar() {
-  const [m, mu, a, r] = await Promise.all([
-    db.from('modulos').select('id, clave, nombre, municipio_id, direccion, municipios(nombre)').order('nombre'),
+  const [m, mu, d, tm, a, r] = await Promise.all([
+    db.from('modulos').select('id, clave, nombre, municipio_id, distrito_id, tipo_modulo_id, configuracion, estaciones_adicionales, direccion, municipios(nombre), tipos_modulo(clave, nombre)').order('clave'),
     db.from('municipios').select('id, nombre').order('nombre'),
+    db.from('distritos').select('id, cabecera_id, municipios(nombre)').order('id'),
+    db.from('tipos_modulo').select('id, clave, nombre').order('id'),
     db.from('v_inventario').select('modulo_id').neq('estado', 'Baja'),
     db.from('responsables').select('modulo_id').eq('activo', true)
   ]);
-  const err = m.error || mu.error || a.error || r.error;
+  const err = m.error || mu.error || d.error || tm.error || a.error || r.error;
   if (err) {
     console.error(err);
-    $('#tbody').innerHTML = `<tr><td colspan="6" class="msg" style="color:var(--danger)">No se pudieron cargar los datos: ${esc(err.message)}</td></tr>`;
+    $('#tbody').innerHTML = `<tr><td colspan="8" class="msg" style="color:var(--danger)">No se pudieron cargar los datos: ${esc(err.message)}</td></tr>`;
     return;
   }
   const cuenta = rows => rows.reduce((o, x) => (o[x.modulo_id] = (o[x.modulo_id] || 0) + 1, o), {});
   const ca = cuenta(a.data), cr = cuenta(r.data);
+  municipios = mu.data; distritos = d.data; tiposMod = tm.data;
   lista = m.data.map(x => ({
     ...x,
     municipio: x.municipios?.nombre || 'Sin municipio',
+    tipoClave: x.tipos_modulo?.clave || '',
+    tipoNombre: x.tipos_modulo?.nombre || 'Sin tipo',
     activos: ca[x.id] || 0,
     resps: cr[x.id] || 0
   }));
-  municipios = mu.data;
 
   $('#sMod').textContent = lista.length;
-  $('#sMun').textContent = new Set(lista.map(x => x.municipio_id)).size;
+  $('#sDist').textContent = new Set(lista.filter(x => x.distrito_id).map(x => x.distrito_id)).size;
+  $('#sEst').textContent = lista.reduce((s, x) => s + (x.estaciones_adicionales || 0), 0);
   $('#sAct').textContent = a.data.filter(x => x.modulo_id).length;
-  $('#sRes').textContent = r.data.length;
   $('#sbCount').textContent = lista.length;
+  $('#tiposResumen').innerHTML = tiposMod.map(t =>
+    `<span>${esc(t.nombre)} (${esc(t.clave)}): <b>${lista.filter(x => x.tipo_modulo_id === t.id).length}</b></span>`).join('');
 
-  llenarFiltroMunicipios();
-  llenarMunicipios('');
+  llenarFiltros();
+  llenarSelectsForm();
   render();
 }
 
-function llenarFiltroMunicipios() {
-  const sel = $('#fMun').value;
-  const usados = municipios.filter(x => lista.some(m => m.municipio_id === x.id));   // solo municipios que tienen módulo
-  $('#fMun').innerHTML = '<option value="">Todos los municipios</option>' +
-    usados.map(x => `<option value="${x.id}">${esc(x.nombre)}</option>`).join('');
-  $('#fMun').value = usados.some(x => String(x.id) === sel) ? sel : '';
+function llenarFiltros() {
+  const keep = (sel, html) => { const v = $(sel).value; $(sel).innerHTML = html; if ([...$(sel).options].some(o => o.value === v)) $(sel).value = v; };
+  keep('#fDist', '<option value="">Todos los distritos</option>' +
+    distritos.map(d => `<option value="${d.id}">Distrito ${d.id} · ${esc(d.municipios?.nombre || '')}</option>`).join(''));
+  keep('#fTipo', '<option value="">Todos los tipos</option>' +
+    tiposMod.map(t => `<option value="${t.id}">${esc(t.nombre)}</option>`).join(''));
+  const usados = municipios.filter(x => lista.some(m => m.municipio_id === x.id));
+  keep('#fMun', '<option value="">Todos los municipios</option>' +
+    usados.map(x => `<option value="${x.id}">${esc(x.nombre)}</option>`).join(''));
+}
+
+function llenarSelectsForm() {
+  $('#mDist').innerHTML = '<option value="">Selecciona…</option>' +
+    distritos.map(d => `<option value="${d.id}">Distrito ${d.id} · ${esc(d.municipios?.nombre || '')}</option>`).join('');
+  $('#mTipo').innerHTML = '<option value="">Selecciona…</option>' +
+    tiposMod.map(t => `<option value="${t.id}">${esc(t.nombre)} (${esc(t.clave)})</option>`).join('');
+  llenarMunicipios('');
 }
 
 function llenarMunicipios(seleccion) {
@@ -252,18 +286,25 @@ function llenarMunicipios(seleccion) {
 
 /* ============ TABLA ============ */
 function render() {
-  const q = $('#q').value.toLowerCase(), mun = $('#fMun').value;
-  const rows = lista.filter(x => (!mun || String(x.municipio_id) === mun) &&
+  const q = $('#q').value.toLowerCase(), fd = $('#fDist').value, ft = $('#fTipo').value, fm = $('#fMun').value;
+  const rows = lista.filter(x =>
+    (!fd || String(x.distrito_id) === fd) &&
+    (!ft || String(x.tipo_modulo_id) === ft) &&
+    (!fm || String(x.municipio_id) === fm) &&
     (!q || [x.clave, x.nombre, x.municipio, x.direccion].join(' ').toLowerCase().includes(q)));
-  if (!lista.length) { $('#tbody').innerHTML = '<tr><td colspan="6" class="msg">Aún no hay módulos registrados.</td></tr>'; return; }
-  if (!rows.length) { $('#tbody').innerHTML = '<tr><td colspan="6" class="msg">No hay coincidencias.</td></tr>'; return; }
+
+  if (!lista.length) { $('#tbody').innerHTML = '<tr><td colspan="8" class="msg">Aún no hay módulos registrados.</td></tr>'; return; }
+  if (!rows.length) { $('#tbody').innerHTML = '<tr><td colspan="8" class="msg">No hay coincidencias.</td></tr>'; return; }
+
   $('#tbody').innerHTML = rows.map(x => `
     <tr>
-      <td class="mono">${esc(x.clave)}</td>
-      <td><b>${esc(x.nombre)}</b><small>${esc(x.direccion || 'Sin dirección registrada')}</small></td>
+      <td><b class="mono">${esc(x.clave)}</b><small>${esc(x.direccion || x.nombre)}</small></td>
+      <td class="n">${x.distrito_id ? `<span class="dist">${x.distrito_id}</span>` : '—'}</td>
       <td>${esc(x.municipio)}</td>
-      <td class="num">${x.activos}</td>
-      <td class="num">${x.resps}</td>
+      <td><span class="pill ${x.tipoClave ? 't-' + esc(x.tipoClave) : 't-x'}">${esc(x.tipoNombre)}</span></td>
+      <td class="mono">${esc(x.configuracion || '—')}</td>
+      <td class="n num">${x.activos}</td>
+      <td class="n num">${x.resps}</td>
       <td>
         <a class="ra" style="display:inline-grid;place-items:center" title="Ver inventario del módulo" href="inventario.html?modulo=${encodeURIComponent(x.nombre)}"><i class="fas fa-laptop"></i></a>
         ${esAdmin() ? `<button class="ra" title="Editar" onclick="abrirForm(${x.id})"><i class="fas fa-pen"></i></button>` : ''}
@@ -272,34 +313,25 @@ function render() {
 }
 
 /* ============ ALTA RÁPIDA DE MUNICIPIOS ============ */
-function abrirMunNuevo() {
-  $('#newMunBox').classList.add('show');
-  $('#newMun').value = '';
-  $('#newMun').focus();
-}
+function abrirMunNuevo() { $('#newMunBox').classList.add('show'); $('#newMun').value = ''; $('#newMun').focus(); }
 function cerrarMunNuevo() { $('#newMunBox').classList.remove('show'); }
 
 async function guardarMunicipio() {
   const nombre = limpiarTexto($('#newMun').value);
   if (!nombre) return $('#newMun').focus();
-
-  const existe = municipios.find(x => x.nombre.toLowerCase() === nombre.toLowerCase());
+  const existe = municipios.find(x => mismoNombre(x.nombre, nombre));
   if (existe) {
-    llenarMunicipios(existe.id);
-    cerrarMunNuevo();
-    return toast(`El municipio ${existe.nombre} ya existía y quedó seleccionado`);
+    llenarMunicipios(existe.id); cerrarMunNuevo();
+    return aviso('Este municipio ya existe', `Ya hay un municipio registrado como "${existe.nombre}". Se seleccionó el existente para evitar duplicados.`);
   }
-
   $('#saveMun').disabled = true;
   const { data, error } = await db.from('municipios').insert({ nombre }).select('id, nombre').single();
   $('#saveMun').disabled = false;
   if (error) {
     console.error(error);
-    return toast(error.code === '23505' ? 'Ese municipio ya existe.'
-      : error.code === '42501' ? 'Solo el administrador puede agregar municipios.'
-      : 'No se pudo guardar el municipio: ' + error.message, true);
+    return error.code === '23505' ? aviso('Este municipio ya existe', 'Ya hay un municipio registrado con ese nombre.')
+      : toast(error.code === '42501' ? 'Solo el administrador puede agregar municipios.' : 'No se pudo guardar el municipio: ' + error.message, true);
   }
-
   municipios.push(data);
   municipios.sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
   llenarMunicipios(data.id);
@@ -312,6 +344,12 @@ $('#cancelMun').addEventListener('click', cerrarMunNuevo);
 $('#saveMun').addEventListener('click', guardarMunicipio);
 $('#newMun').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); guardarMunicipio(); } });
 
+// Al elegir distrito, sugiere su municipio cabecera si aún no hay municipio
+$('#mDist').addEventListener('change', e => {
+  const d = distritos.find(x => String(x.id) === e.target.value);
+  if (d && !$('#mMun').value) $('#mMun').value = d.cabecera_id;
+});
+
 /* ============ FORMULARIO ============ */
 function abrirForm(id = null) {
   editId = id;
@@ -319,10 +357,13 @@ function abrirForm(id = null) {
   $('#fError').classList.remove('show');
   cerrarMunNuevo();
   const x = id ? lista.find(m => m.id === id) : null;
-  $('#mTitle').textContent = x ? 'Editar módulo' : 'Nuevo módulo';
+  $('#mTitle').textContent = x ? 'Editar módulo ' + x.clave : 'Nuevo módulo';
   $('#mClave').value = x?.clave || '';
-  $('#mNombre').value = x?.nombre || '';
+  $('#mDist').value = x?.distrito_id || '';
+  $('#mTipo').value = x?.tipo_modulo_id || '';
+  $('#mConf').value = x?.configuracion || '';
   llenarMunicipios(x?.municipio_id || '');
+  $('#mNombre').value = x?.nombre || '';
   $('#mDir').value = x?.direccion || '';
   $('#mForm').classList.add('show');
   setTimeout(() => $('#mClave').focus(), 100);
@@ -332,15 +373,25 @@ function cerrarForm() { $('#mForm').classList.remove('show'); }
 $('#form').addEventListener('submit', async e => {
   e.preventDefault();
   const errBox = $('#fError'); errBox.classList.remove('show');
+  const fallo = msg => { errBox.textContent = msg; errBox.classList.add('show'); };
+
+  const clave = $('#mClave').value.trim();
+  const distrito_id = $('#mDist').value ? +$('#mDist').value : null;
+  const tipo_modulo_id = $('#mTipo').value ? +$('#mTipo').value : null;
+  const configuracion = $('#mConf').value.toUpperCase().replace(/\s+/g, '');
+  const municipio_id = $('#mMun').value ? +$('#mMun').value : null;
+
+  if (!clave || !distrito_id || !tipo_modulo_id || !configuracion || !municipio_id) return fallo('Completa la clave, el distrito, el tipo, la configuración y el municipio.');
+  if (!/^\d{6}$/.test(clave)) return fallo('La clave del módulo debe tener 6 dígitos (ej. 300151).');
+  if (!/^B(\+\d{1,2})?$/.test(configuracion)) return fallo('La configuración debe ser B o B+número (ej. B+2).');
+
+  const mun = municipios.find(x => x.id === municipio_id);
   const datos = {
-    clave: $('#mClave').value.trim().toUpperCase(),
-    nombre: limpiarTexto($('#mNombre').value),
-    municipio_id: $('#mMun').value ? +$('#mMun').value : null,
+    clave, distrito_id, tipo_modulo_id, configuracion, municipio_id,
+    nombre: limpiarTexto($('#mNombre').value) || `MAC ${clave} ${mun ? mun.nombre : ''}`.trim(),
     direccion: $('#mDir').value.trim() || null
   };
-  if (!datos.clave || !datos.nombre || !datos.municipio_id) {
-    errBox.textContent = 'Completa la clave, el nombre y el municipio.'; errBox.classList.add('show'); return;
-  }
+
   const btn = $('#btnGuardar'); btn.disabled = true;
   const res = editId
     ? await db.from('modulos').update(datos).eq('id', editId)
@@ -348,19 +399,17 @@ $('#form').addEventListener('submit', async e => {
   btn.disabled = false;
   if (res.error) {
     console.error(res.error);
-    errBox.textContent = res.error.code === '23505' ? 'Ya existe un módulo con esa clave.'
+    return fallo(res.error.code === '23505' ? 'Ya existe un módulo con esa clave.'
       : res.error.code === '42501' ? 'Solo el administrador puede registrar o editar módulos.'
-      : 'No se pudo guardar: ' + res.error.message;
-    errBox.classList.add('show');
-    return;
+      : 'No se pudo guardar: ' + res.error.message);
   }
   const fue = editId ? 'actualizado' : 'registrado';
   cerrarForm(); editId = null;
   await cargar();
-  toast(`Módulo ${fue} correctamente`);
+  toast(`Módulo ${datos.clave} ${fue} correctamente`);
 });
 
-['#q', '#fMun'].forEach(s => $(s).addEventListener('input', render));
+['#q', '#fDist', '#fTipo', '#fMun'].forEach(s => $(s).addEventListener('input', render));
 $('#btnAdd').addEventListener('click', () => abrirForm());
 $('#mForm').addEventListener('click', e => { if (e.target.id === 'mForm') cerrarForm(); });
 $('#menuBtn').addEventListener('click', () => $('#sidebar').classList.toggle('open'));

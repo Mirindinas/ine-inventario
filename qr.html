@@ -98,7 +98,7 @@ a{text-decoration:none;color:inherit}button{font:inherit;cursor:pointer}
   <a href="qr.html" class="sb-link active"><i class="fas fa-qrcode"></i>Códigos QR</a>
   <a href="historial.html" class="sb-link"><i class="fas fa-clock-rotate-left"></i>Historial</a>
   <a href="reportes.html" class="sb-link"><i class="fas fa-chart-pie"></i>Reportes</a>  <div class="sb-section">Sistema</div>
-  <a href="usuarios.html" class="sb-link"><i class="fas fa-user-shield"></i>Usuarios y roles</a>  <a href="#" class="sb-link" onclick="alert('Configuración en desarrollo.');return false;"><i class="fas fa-gear"></i>Configuración<span class="count">Pronto</span></a>
+  <a href="usuarios.html" class="sb-link"><i class="fas fa-user-shield"></i>Usuarios y roles</a>    <a href="configuracion.html" class="sb-link"><i class="fas fa-gear"></i>Configuración</a>
   <div class="sb-user">
     <div class="avatar">—</div>
     <div><strong>Cargando…</strong><span>Rol: —</span></div>
@@ -123,7 +123,8 @@ a{text-decoration:none;color:inherit}button{font:inherit;cursor:pointer}
 
     <div class="panel">
       <div class="tools">
-        <div class="search"><i class="fas fa-magnifying-glass"></i><input id="q" placeholder="Buscar por folio, serie o tipo…"></div>
+        <div class="search"><i class="fas fa-magnifying-glass"></i><input id="q" placeholder="Buscar por folio SIGA, serie o tipo…"></div>
+        <select class="select" id="fDist"><option value="">Todos los distritos</option></select>
         <select class="select" id="fMod"><option value="">Todos los módulos</option></select>
         <select class="select" id="fTipo"><option value="">Todos los tipos</option></select>
         <button class="btn btn-light" id="btnAll"><i class="fas fa-check-double"></i>Seleccionar visibles</button>
@@ -139,6 +140,7 @@ a{text-decoration:none;color:inherit}button{font:inherit;cursor:pointer}
 
 <script>
 const $ = s => document.querySelector(s);
+const porTexto = (x, y) => String(x).localeCompare(String(y), 'es', { numeric: true });
 let activos = [], seleccion = new Set();
 
 function toast(m) { $('#toastMsg').textContent = m; $('#toast').classList.add('show'); setTimeout(() => $('#toast').classList.remove('show'), 3000); }
@@ -152,17 +154,27 @@ function dibujarQR(el, folio, tam) {
 }
 
 async function cargar() {
-  const { data, error } = await db.from('v_inventario').select('id, folio, tipo, marca, modelo, num_serie, modulo, estado').neq('estado', 'Baja').order('folio');
+  const { data, error } = await db.from('v_inventario').select('id, folio, tipo, marca, modelo, num_serie, modulo, distrito, estado').neq('estado', 'Baja').order('folio');
   if (error) { console.error(error); $('#grid').innerHTML = `<p class="msg" style="color:var(--danger)">No se pudo cargar: ${esc(error.message)}</p>`; return; }
-  activos = data;
-  $('#fMod').innerHTML = '<option value="">Todos los módulos</option>' + [...new Set(data.map(a => a.modulo).filter(Boolean))].sort().map(m => `<option>${esc(m)}</option>`).join('');
-  $('#fTipo').innerHTML = '<option value="">Todos los tipos</option>' + [...new Set(data.map(a => a.tipo))].sort().map(t => `<option>${esc(t)}</option>`).join('');
+  activos = data.map(a => ({ ...a, distrito: a.distrito ? String(a.distrito) : '' }));
+  $('#fDist').innerHTML = '<option value="">Todos los distritos</option>' +
+    [...new Set(activos.map(a => a.distrito).filter(Boolean))].sort(porTexto).map(d => `<option value="${d}">Distrito ${d}</option>`).join('');
+  $('#fTipo').innerHTML = '<option value="">Todos los tipos</option>' + [...new Set(activos.map(a => a.tipo))].sort(porTexto).map(t => `<option>${esc(t)}</option>`).join('');
+  llenarModulos();
   render();
 }
 
+// El filtro de módulo muestra solo los del distrito elegido
+function llenarModulos() {
+  const d = $('#fDist').value, actual = $('#fMod').value;
+  const mods = [...new Set(activos.filter(a => !d || a.distrito === d).map(a => a.modulo).filter(Boolean))].sort(porTexto);
+  $('#fMod').innerHTML = '<option value="">Todos los módulos</option>' + mods.map(m => `<option>${esc(m)}</option>`).join('');
+  if (mods.includes(actual)) $('#fMod').value = actual;
+}
+
 function visibles() {
-  const q = $('#q').value.toLowerCase(), m = $('#fMod').value, t = $('#fTipo').value;
-  return activos.filter(a => (!m || a.modulo === m) && (!t || a.tipo === t) &&
+  const q = $('#q').value.toLowerCase(), d = $('#fDist').value, m = $('#fMod').value, t = $('#fTipo').value;
+  return activos.filter(a => (!d || a.distrito === d) && (!m || a.modulo === m) && (!t || a.tipo === t) &&
     (!q || [a.folio, a.num_serie, a.tipo].join(' ').toLowerCase().includes(q)));
 }
 
@@ -174,7 +186,7 @@ function render() {
     <label class="card ${seleccion.has(a.id) ? 'on' : ''}" data-id="${a.id}">
       <input type="checkbox" ${seleccion.has(a.id) ? 'checked' : ''}>
       <div class="qr" id="qr-${a.id}"></div>
-      <div><b>${esc(a.folio)}</b><span>${esc(a.tipo)}</span><small>${esc(a.num_serie)}</small><small>${esc(a.modulo || 'Sin módulo')}</small></div>
+      <div><small>Folio SIGA</small><b>${esc(a.folio)}</b><span>${esc(a.tipo)}</span><small>S/N: ${esc(a.num_serie)}</small><small>${a.distrito ? 'D' + esc(a.distrito) + ' · ' : ''}${esc(a.modulo || 'Sin módulo')}</small></div>
     </label>`).join('');
   list.forEach(a => dibujarQR(document.getElementById('qr-' + a.id), a.folio, 144));
   actualizarContador();
@@ -194,6 +206,7 @@ $('#grid').addEventListener('change', e => {
 });
 $('#btnAll').addEventListener('click', () => { visibles().forEach(a => seleccion.add(a.id)); render(); });
 $('#btnNone').addEventListener('click', () => { seleccion.clear(); render(); });
+$('#fDist').addEventListener('change', () => { llenarModulos(); render(); });
 ['#q', '#fMod', '#fTipo'].forEach(s => $(s).addEventListener('input', render));
 $('#menuBtn').addEventListener('click', () => $('#sidebar').classList.toggle('open'));
 
@@ -205,10 +218,11 @@ $('#btnPrint').addEventListener('click', () => {
       <div class="lq" id="pq-${a.id}"></div>
       <div class="lt">
         <div class="h"><img src="img/logo-ine.png" alt="">INE VERACRUZ</div>
+        <span>Folio SIGA</span>
         <b>${esc(a.folio)}</b>
         <span>${esc(a.tipo)}</span>
         <span>S/N: ${esc(a.num_serie)}</span>
-        <span>${esc(a.modulo || '')}</span>
+        <span>${a.distrito ? 'Distrito ' + esc(a.distrito) + ' · ' : ''}${esc(a.modulo || '')}</span>
       </div>
     </div>`).join('');
   lista.forEach(a => dibujarQR(document.getElementById('pq-' + a.id), a.folio, 256));

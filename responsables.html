@@ -111,7 +111,7 @@ tr:hover td{background:#FCFBFD}
   <a href="qr.html" class="sb-link"><i class="fas fa-qrcode"></i>Códigos QR</a>
   <a href="historial.html" class="sb-link"><i class="fas fa-clock-rotate-left"></i>Historial</a>
   <a href="reportes.html" class="sb-link"><i class="fas fa-chart-pie"></i>Reportes</a>  <div class="sb-section">Sistema</div>
-  <a href="usuarios.html" class="sb-link"><i class="fas fa-user-shield"></i>Usuarios y roles</a>  <a href="#" class="sb-link" onclick="alert('Configuración en desarrollo.');return false;"><i class="fas fa-gear"></i>Configuración<span class="count">Pronto</span></a>
+  <a href="usuarios.html" class="sb-link"><i class="fas fa-user-shield"></i>Usuarios y roles</a>    <a href="configuracion.html" class="sb-link"><i class="fas fa-gear"></i>Configuración</a>
   <div class="sb-user">
     <div class="avatar">—</div>
     <div><strong>Cargando…</strong><span>Rol: —</span></div>
@@ -282,11 +282,11 @@ async function guardarPuesto() {
   const nombre = limpiarTexto($('#newPuesto').value);
   if (!nombre) return $('#newPuesto').focus();
 
-  const existe = puestos.find(x => x.nombre.toLowerCase() === nombre.toLowerCase());
+  const existe = puestos.find(x => mismoNombre(x.nombre, nombre));
   if (existe) {
     llenarPuestos(existe.id);
     cerrarPuestoNuevo();
-    return toast(`El puesto ${existe.nombre} ya existía y quedó seleccionado`);
+    return aviso('Este puesto ya existe', `Ya hay un puesto registrado como "${existe.nombre}". Se seleccionó el existente para evitar duplicados.`);
   }
 
   $('#savePuesto').disabled = true;
@@ -294,7 +294,9 @@ async function guardarPuesto() {
   $('#savePuesto').disabled = false;
   if (error) {
     console.error(error);
-    return toast(error.code === '23505' ? 'Ese puesto ya existe.' : 'No se pudo guardar el puesto: ' + error.message, true);
+    return error.code === '23505'
+      ? aviso('Este puesto ya existe', 'Ya hay un puesto registrado con ese nombre.')
+      : toast('No se pudo guardar el puesto: ' + error.message, true);
   }
 
   puestos.push(data);
